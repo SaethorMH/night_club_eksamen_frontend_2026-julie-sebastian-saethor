@@ -1,11 +1,12 @@
+"use client"
 import { API_URL } from "@/config";
 import {Gallery} from "./section3"
 import Image from "next/image";
-import { AiOutlineX } from "react-icons/ai";
-
-
-
-
+import { FaX } from "react-icons/fa6";
+import { FaChevronRight } from "react-icons/fa6";
+import { useState } from "react";
+import * as motion from "motion/react-client";
+import { AnimatePresence } from "motion/react";
 
 const CornerShapeLeftTop = {
     backgroundColor: "var(--pink)",
@@ -22,7 +23,9 @@ const CornerShapeLeftTop = {
 
 
 type Props = {
-  g: Gallery
+  g: Gallery;
+  image: Gallery[];
+ 
 };
 declare module "react" {
   interface ButtonHTMLAttributes<T> {
@@ -33,38 +36,54 @@ declare module "react" {
   interface DialogHTMLAttributes<T> {
     closedby?: "any" | "closerequest" | "none";
   }
-
-
-
-
-
-
 }
-export default function Modalbox({g}:Props){
-return (
-  <>
-    <button className="absolute inset-0 z-10 w-full h-full " closedby="none" command="show-modal" commandfor={`modal-${g.id}`}></button>
+export default function Modalbox({ g, image }: Props) {
+  const firstIndex = image.findIndex((img) => img.id === g.id)
+  const [slide, setSlide] = useState(firstIndex);
 
-    <dialog className="backdrop:bg-[oklch(0.2024_0_0/90%)] hidden open:block overflow-visble bg-transparent scrollbar-none fixed  mx-auto mt-4" id={`modal-${g.id}`} closedby="any">
-      <Image src={API_URL + g.asset.url} width={g.asset.width} height={g.asset.height} alt={g.asset.alt} className="border  border-border-header w-full  " />
-      <div className="relative">
-        <Image src="/assets/icons/pager_divider.png" width={20} height={20} alt="left" className="absolute top-0 right-2" />
-      </div>
-      <article className="text-start bg-black ">
-        <section className="max-inline-3xl p-5 ">
-          <h2 className="mt-2">Night club Party</h2>
-          <p className="text-xs/7 mt-3">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which dont look even slightly believable. If you are going to use a passage of Lorem Ipsum,you need to bes sure there isn't anything embarrasing hidden in the middle of text. All the Lorem Ipsum generators on the internet tend to repeat predefined chunks as necessary,making this the first true generator on the internet.</p>
-        </section>
-        <div className="uppercase place-self-end mt-4 border-t-2 border-b-2 mx-5 text-xs border-(--white) border-solid p-2">Read more</div>
-      </article>
-      <button className="bg-black  " command="close" commandfor={`modal-${g.id}`}>
-        <AiOutlineX className="size-10 absolute top-0 right-5 mt-2 text-(--pink)" />
-      </button>
-    </dialog>
-  </>
-);
-} 
+  const nextSlide = () => {
+   setSlide(slide ===  image.length - 1 ? 0 : slide + 1);
+  };
+  const prevSlide = () => {
+      setSlide(slide ===  0 ? image.length - 1: slide -1 );
+  };
+ const currentImage = image[slide]
+  return (
+    <>
+  
+        <button className="absolute inset-0 z-10 " closedby="none" command="show-modal" commandfor={`modal-${g.id}`}></button>
 
+        <dialog className="backdrop:bg-[oklch(0.2024_0_0/90%)]  open:block overflow-visible bg-transparent fixed  mx-auto mt-4" id={`modal-${g.id}`} closedby="none">
+          <div className="relative">
+            <div style={CornerShapeLeftTop} className="size-10 rotate-180 absolute"></div>
+            <Image src={API_URL + currentImage.asset.url} width={currentImage.asset.width} height={currentImage.asset.height} alt={currentImage.asset.alt} style={{ viewTransitionName: `gallery-${currentImage.id}` }} className="border  border-border-header w-full  " />
+
+            <div style={CornerShapeRightBottom} className="size-10 rotate-180 absolute right-0 bottom-0 "></div>
+          </div>
+          <article className="text-start bg-black ">
+            <section className="max-inline-xl p-5 ">
+              <h2 className="mt-2">Night club Party</h2>
+              <p className="text-xs/5 mt-3">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which dont look even slightly believable. If you are going to use a passage of Lorem Ipsum,you need to bes sure there isn't anything embarrasing hidden in the middle of text. All the Lorem Ipsum generators on the internet tend to repeat predefined chunks as necessary,making this the first true generator on the internet.</p>
+            </section>
+            <div className="uppercase place-self-end  border-t-2 border-b-2 mx-5 text-xs  border-(--white) border-solid p-2">Read more</div>
+          </article>
+          <button command="close" commandfor={`modal-${g.id}`}>
+            <FaX className="size-5 absolute top-0 right-5 mt-2 cursor-pointer" />
+          </button>
+
+          <button onClick={prevSlide}>
+            <FaChevronRight className="absolute top-1/2 -right-16 -translate-y-1/2 z-10 cursor-pointer border-2 size-5  " />
+          </button>
+          <button onClick={nextSlide}>
+            <FaChevronRight className="absolute top-1/2 rotate-180 -left-16 z-10 cursor-pointer size-5 border-2 " />
+          </button>
+          
+        </dialog>
+        
+    
+    </>
+  );
+}
 
 
 

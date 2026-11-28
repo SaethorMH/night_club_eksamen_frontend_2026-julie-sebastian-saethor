@@ -55,9 +55,9 @@ export default async function Section3() {
     <>
       <SectionTitle title="Night club Gallery" />
       <section className="grid grid-cols-12 grid-rows-2 gap-1 h-136 p-4">
-        {gallery.slice(0,spans.length).map((g, i) => (
+        {gallery.slice(0, spans.length).map((g, i) => (
           <motion.section key={g.id} className={`relative overflow-hidden ${spans[i]}`} initial="initial" whileHover="hovering" whileInView="inview" viewport={{ once: true }}>
-             <button command="show-modal" commandfor={`modal-${g.id}`}></button> 
+            <button command="show-modal" commandfor={`modal-${g.id}`}></button>
 
             <motion.div
               variants={{
@@ -97,7 +97,7 @@ export default async function Section3() {
                 </motion.div>
               </motion.div>
             </motion.div>
-             <Modalbox g={g} /> 
+            <Modalbox key={g.id} g={g} image={gallery} />
           </motion.section>
         ))}
       </section>
