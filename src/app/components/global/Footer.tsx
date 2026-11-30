@@ -10,7 +10,7 @@ export default function Footer() {
       <footer className=" py-20 relative @container bg-fixed bg-[linear-gradient(rgb(10_0_10/0.9),rgb(10_0_10/0.9)),url('/assets/background_images/footerbg.jpg')] bg-cover bg-center">
         {/* <Image src="/assets/background_images/footerbg.jpg" width={1920} height={800} alt="footerbg " className="@max-3xl: h-[800] object-cover  " /> */}
 
-        <article className="   w-full z-10 top-[25%] ">
+        <article className="w-full z-10 top-[25%] ">
           <section className="grid @3xl:grid-cols-3 ">
             <div className="mx-auto mt-3">
               <Logo />
