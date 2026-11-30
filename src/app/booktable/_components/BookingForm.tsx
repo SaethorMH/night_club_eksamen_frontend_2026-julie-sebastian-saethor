@@ -5,7 +5,10 @@ import { InfoForms } from "@/app/formSchema/formSchema";
 import { useState } from "react";
 import { email } from "zod";
 
-export default function BookingForm() {
+type Props = {
+  selectedTableId: string | null;
+};
+export default function BookingForm({ selectedTableId }: Props) {
   const [nameErrors, setNameErrors] = useState<string[]>([]);
   const [emailErrors, setEmailErrors] = useState<string[]>([]);
   const [tableErrors, setTableErrors] = useState<string[]>([]);
@@ -13,7 +16,7 @@ export default function BookingForm() {
   const [dateErrors, setDateErrors] = useState<string[]>([]);
   const [phoneErrors, setPhoneErrors] = useState<string[]>([]);
 
-  function handleSumit(event: SubmitEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
@@ -27,12 +30,24 @@ export default function BookingForm() {
     });
 
     if (!result.success) {
-      const nameErrors = result.error.issues.filter((issue) => issue.path[0] === "name").map((issue) => issue.message);
-      const emailErrors = result.error.issues.filter((issue) => issue.path[0] === "email").map((issue) => issue.message);
-      const tableErrors = result.error.issues.filter((issue) => issue.path[0] === "table").map((issue) => issue.message);
-      const paxErrors = result.error.issues.filter((issue) => issue.path[0] === "pax").map((issue) => issue.message);
-      const dateErrors = result.error.issues.filter((issue) => issue.path[0] === "date").map((issue) => issue.message);
-      const phoneErrors = result.error.issues.filter((issue) => issue.path[0] === "phone").map((issue) => issue.message);
+      const nameErrors = result.error.issues
+        .filter((issue) => issue.path[0] === "name")
+        .map((issue) => issue.message);
+      const emailErrors = result.error.issues
+        .filter((issue) => issue.path[0] === "email")
+        .map((issue) => issue.message);
+      const tableErrors = result.error.issues
+        .filter((issue) => issue.path[0] === "table")
+        .map((issue) => issue.message);
+      const paxErrors = result.error.issues
+        .filter((issue) => issue.path[0] === "pax")
+        .map((issue) => issue.message);
+      const dateErrors = result.error.issues
+        .filter((issue) => issue.path[0] === "date")
+        .map((issue) => issue.message);
+      const phoneErrors = result.error.issues
+        .filter((issue) => issue.path[0] === "phone")
+        .map((issue) => issue.message);
 
       setNameErrors(nameErrors);
       setEmailErrors(emailErrors);
@@ -104,23 +119,45 @@ export default function BookingForm() {
   }
 
   return (
-    <section className=" bg-black bg-cover bg-center mx-auto w-full max-w-5xl px-6 py-10">
+    <section className=" col-[content] bg-black bg-cover bg-center mx-auto w-full max-w-5xl px-6 py-10">
       <h2 className="font-bold py-5">Book a table</h2>
 
-      <form onSubmit={handleSumit} noValidate className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4 text-gray-600">
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4 text-gray-600"
+      >
         <div className="grid grid-cols-1">
-          <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" className="input" />
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            aria-label="Your Name"
+            className="input"
+          />
           {nameErrors && <p className="text-red-400 text-sm"> {nameErrors}</p>}
         </div>
 
         <div className="grid grid-cols-1">
-          <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" className="input" />
-          {emailErrors && <p className="text-red-400 text-sm"> {emailErrors}</p>}
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            aria-label="Your Email"
+            className="input"
+          />
+          {emailErrors && (
+            <p className="text-red-400 text-sm"> {emailErrors}</p>
+          )}
         </div>
         <div className="grid grid-cols-1">
           <select name="table" defaultValue="" className="input text-gray-400">
-            <option value="" disabled className="text-gray-400">
-              Choose a table
+            <option
+              value={selectedTableId ?? ""}
+              disabled
+              className="text-gray-400"
+            >
+              {selectedTableId ?? "Choose a table"}
             </option>
             <option value="1">1</option>
             <option value="2">2</option>
@@ -139,24 +176,49 @@ export default function BookingForm() {
             <option value="15">15</option>
           </select>
 
-          {tableErrors && <p className="text-red-400 text-sm"> {tableErrors}</p>}
+          {tableErrors && (
+            <p className="text-red-400 text-sm"> {tableErrors}</p>
+          )}
         </div>
         <div className="grid grid-cols-1">
-          <input type="number" name="pax" placeholder="Number Of Guests" className="input" />
+          <input
+            type="number"
+            name="pax"
+            placeholder="Number Of Guests"
+            className="input"
+          />
           {paxErrors && <p className="text-red-400 text-sm"> {paxErrors}</p>}
         </div>
         <div className="grid grid-cols-1">
-          <input type="date" name="date" aria-label="Choose Night" placeholder="Choose Night" className="input text-gray-400" />
+          <input
+            type="date"
+            name="date"
+            aria-label="Choose Night"
+            placeholder="Choose Night"
+            className="input text-gray-400"
+          />
 
           {dateErrors && <p className="text-red-400 text-sm"> {dateErrors}</p>}
         </div>
         <div className="grid grid-cols-1">
-          <input type="tel" name="phone" placeholder="Your Contact Number" aria-label="Your Contact Number" className="input" />
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Your Contact Number"
+            aria-label="Your Contact Number"
+            className="input"
+          />
 
-          {phoneErrors && <p className="text-red-400 text-sm"> {phoneErrors}</p>}
+          {phoneErrors && (
+            <p className="text-red-400 text-sm"> {phoneErrors}</p>
+          )}
         </div>
 
-        <textarea name="comment" placeholder="Your Comments" className="md:col-span-2 input" />
+        <textarea
+          name="comment"
+          placeholder="Your Comments"
+          className="md:col-span-2 input"
+        />
         <span></span>
 
         <div className=" flex flex-row place-self-end">

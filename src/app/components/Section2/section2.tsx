@@ -48,85 +48,70 @@ export default async function Section2() {
     return date + " " + month + "   " + time + " ";
   };
   return (
-    <section className="bg-[url('/assets/background_images/slider_bg_overlay.png')] bg-fixed py-20 grid grid-cols-subgrid bg-cover">
+    <section className=" bg-[url('/assets/background_images/slider_bg_overlay.png')] bg-fixed py-20 grid grid-cols-subgrid bg-cover">
       <SectionTitle title="Featured events" />
-      <article className="  grid grid-cols-subgrid col-[full]">
-        <section className="flex justify-between gap-5 col-[content] mt-5 ">
-          {events.map(
-            (e: Event) =>
-              e.isFeatured && (
-                <div key={e.id}>
-                  <motion.div
-                    initial="initial"
-                    whileHover="hovering"
-                    className="relative"
-                  >
-                    <Image
-                      height={e.asset.height}
-                      width={e.asset.width}
-                      alt={e.asset.alt}
-                      src={e.asset.url}
-                    />
+      <article className="grid grid-cols-subgrid col-[full]">
+        <div className="@container col-[content]">
+          <section className="grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] m-5 @3xl:flex justify-between gap-5 mt-5 ">
+            {events.map(
+              (e: Event) =>
+                e.isFeatured && (
+                  <div key={e.id}>
+                    <motion.div initial="initial" whileHover="hovering" className="relative">
+                      <Image height={e.asset.height} width={e.asset.width} alt={e.asset.alt} src={e.asset.url} />
 
-                    <motion.div
-                      variants={{
-                        initial: { opacity: 0, y: 30 },
-                        hovering: { opacity: 1, y: 0 },
-                      }}
-                      transition={{ duration: 0.2 }}
-                      className="absolute inset-0 bg-(--black)/50 border-t-2 border-border-header"
-                    >
                       <motion.div
                         variants={{
-                          initial: { x: -20, opacity: 0 },
-                          hovering: { x: 0, opacity: 1 },
+                          initial: { opacity: 0, y: 30 },
+                          hovering: { opacity: 1, y: 0 },
                         }}
                         transition={{ duration: 0.2 }}
-                      >
-                        <div
-                          style={CornerShapeLeftTop}
-                          className=" size-20 rotate-180 "
-                        ></div>
-                        <button className="grid mx-auto mt-5 bg-(--pink) p-3">
-                          Book now
-                        </button>
-                      </motion.div>
-                      <section className="bg-(--black)/70 absolute bottom-0 max-inline-xl px-5 ">
-                        <h2>{e.title}</h2>
-                        <p>{e.description}</p>
-                      </section>
-                      <motion.div
-                        className="absolute bottom-0 right-0"
-                        variants={{
-                          initial: { x: 20, opacity: 0 },
-                          hovering: { x: 0, opacity: 1 },
-                        }}
-                        transition={{ duration: 0.2 }}
+                        className="absolute inset-0 bg-(--black)/50 border-t-2 border-border-header"
                       >
                         <motion.div
                           variants={{
-                            initial: { opacity: 0 },
-                            hovering: { opacity: 1 },
+                            initial: { x: -20, opacity: 0 },
+                            hovering: { x: 0, opacity: 1 },
                           }}
                           transition={{ duration: 0.2 }}
                         >
-                          <div
-                            style={CornerShapeRightBottom}
-                            className=" size-20  rotate-180 "
-                          ></div>
+                          <div style={CornerShapeLeftTop} className=" size-20 rotate-180 "></div>
+                          <button className="grid mx-auto mt-5 bg-(--pink) p-3">Book now</button>
+                        </motion.div>
+                        <section className="bg-(--black)/70 absolute bottom-0 max-inline-xl px-5 ">
+                          <h2>{e.title}</h2>
+                          <p>{e.description}</p>
+                        </section>
+                        <motion.div
+                          className="absolute bottom-0 right-0"
+                          variants={{
+                            initial: { x: 20, opacity: 0 },
+                            hovering: { x: 0, opacity: 1 },
+                          }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <motion.div
+                            variants={{
+                              initial: { opacity: 0 },
+                              hovering: { opacity: 1 },
+                            }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <div style={CornerShapeRightBottom} className=" size-20  rotate-180 "></div>
+                          </motion.div>
                         </motion.div>
                       </motion.div>
                     </motion.div>
-                  </motion.div>
 
-                  <section className="flex justify-around  bg-(--pink) p-3">
-                    <p>{Dates(e)}</p>
-                    <p>{e.location}</p>
-                  </section>
-                </div>
-              ),
-          )}
-        </section>
+                    <section className="flex justify-around  bg-(--pink) p-3">
+                      <p>{Dates(e)}</p>
+                      <p>{e.location}</p>
+                    </section>
+                  </div>
+                ),
+            )}
+          </section>
+        </div>
       </article>
     </section>
   );

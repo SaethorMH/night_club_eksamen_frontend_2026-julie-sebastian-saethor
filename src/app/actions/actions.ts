@@ -77,6 +77,11 @@ export async function getNewsletters() {
   const data = await response.json();
   return data;
 }
+export async function getReservationsByEventId(eventId: number = 1) {
+  const response = await fetch(API_URL + "reservations?eventId=" + eventId);
+  const data = await response.json();
+  return data;
+}
 export async function postNewsletters(email: string) {
   const response = await fetch(API_URL + "newsletters", {
     method: "POST",

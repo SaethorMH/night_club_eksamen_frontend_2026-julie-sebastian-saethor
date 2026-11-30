@@ -1,17 +1,25 @@
 import BookingForm from "./_components/BookingForm";
 import TitleCard from "../components/global/TitleCard";
-// import ButtonWapper from "../components/buttons/ButtonBookTableHero";
+import BookingSection from "./_components/BookingSection";
+import { Reservation } from "./_components/tables";
+import { getReservationsByEventId } from "@/app/actions/actions";
+import { Table } from "./_components/tables";
 
-
-export default async function Page() {
+type Props = {
+  searchParams: Promise<{ eventId?: string }>;
+};
+export default async function Page({ searchParams }: Props) {
+  const { eventId } = await searchParams;
+  const reservations = await getReservationsByEventId(Number(eventId));
+  const bookedTableIds = reservations.map((r: Reservation) => r.table);
+  console.log(bookedTableIds);
   await new Promise((r) => setTimeout(r, 1000));
 
   return (
-    <>
+    <section className="grid grid-cols-subgrid col-span-full">
       <TitleCard title="Book table" />
-
-      <BookingForm />
-
-    </>
+      <BookingSection bookedTableIds={bookedTableIds} />
+      {/* <BookingForm /> */}
+    </section>
   );
 }

@@ -45,7 +45,7 @@ const EventsPage = async ({ searchParams }: Props) => {
   const events: Event[] = await getPaginatedEvents(currentPage);
   await new Promise((r) => setTimeout(r, 1000));
   return (
-    <section className=" grid grid-cols-subgrid col-[full]">
+    <section className="  grid  grid-cols-subgrid col-[full]">
       <TitleCard title="Events" />
       {/* <EventCard
           id={1}
@@ -61,30 +61,32 @@ const EventsPage = async ({ searchParams }: Props) => {
           }}
           date="placeholder date"
         /> */}
+      <div className="col-[full] grid grid-cols-1  md:grid-cols-subgrid">
+        {events.map((e: Event) => (
+          <EventCard
+            key={e.id}
+            id={e.id}
+            slug={e.slug}
+            title={e.title}
+            excerpt={e.excerpt}
+            description={e.description}
+            content={e.content}
+            date={e.date}
+            doorsOpen={e.doorsOpen}
+            asset={e.asset}
+            heroAsset={e.heroAsset}
+            location={e.location}
+            category={e.category}
+            lineup={e.lineup}
+            schedule={e.schedule}
+            price={e.price}
+            ageLimit={e.ageLimit}
+            isFeatured={e.isFeatured}
+            event={e.event}
+          />
+        ))}
+      </div>
 
-      {events.map((e: Event) => (
-        <EventCard
-          key={e.id}
-          id={e.id}
-          slug={e.slug}
-          title={e.title}
-          excerpt={e.excerpt}
-          description={e.description}
-          content={e.content}
-          date={e.date}
-          doorsOpen={e.doorsOpen}
-          asset={e.asset}
-          heroAsset={e.heroAsset}
-          location={e.location}
-          category={e.category}
-          lineup={e.lineup}
-          schedule={e.schedule}
-          price={e.price}
-          ageLimit={e.ageLimit}
-          isFeatured={e.isFeatured}
-          event={e.event}
-        />
-      ))}
       <PageNav currentPage={currentPage} />
     </section>
   );
