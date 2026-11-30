@@ -129,38 +129,21 @@ export default function Section1() {
     <section className="bg-[url('/assets/background_images/pattern_bg.jpg')] bg-fixed grid grid-cols-subgrid py-20">
       <SectionTitle title="Welcome in nightclub" />
       <article className=" col-[full] grid grid-cols-subgrid">
-        <section className=" flex justify-between gap-10 py-10 col-[content]">
-          <Hover
-            src="/assets/content/thumb1.jpg"
-            alt="dinnertable"
-            intro="Night club"
-            text="There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by 
+        <section className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-10 py-10 col-[content]">
+            <Hover
+              src="/assets/content/thumb1.jpg"
+              alt="dinnertable"
+              intro="Night club"
+              text="There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by 
 injected humour, or randomised words which dont look even slightly believable. "
-            icons={["/assets/icons/favicon.png"]}
-            reactIcons={[]}
-          />
+              icons={["/assets/icons/favicon.png"]}
+              reactIcons={[]}
+            />
 
-          <Hover
-            src="/assets/content/reastaurant_1.jpg"
-            alt="dinerhands"
-            intro="Restaurant"
-            text="It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution."
-            icons={[]}
-            reactIcons={[
-              <PiCallBell className="mx-auto border-2 border-border-header size-fit p-5 " />,
-            ]}
-          />
-          <Hover
-            src="/assets/content/thumb2.jpg"
-            alt="club"
-            intro="Bar"
-            text="Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin."
-            icons={[]}
-            reactIcons={[
-              <LiaGlassCheersSolid className="mx-auto border-2 border-border-header size-[70] p-5" />,
-            ]}
-          />
-        </section>
+            <Hover src="/assets/content/reastaurant_1.jpg" alt="dinerhands" intro="Restaurant" text="It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution." icons={[]} reactIcons={[<PiCallBell className="mx-auto border-2 border-border-header size-fit p-5 " />]} />
+            <Hover src="/assets/content/thumb2.jpg" alt="club" intro="Bar" text="Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin." icons={[]} reactIcons={[<LiaGlassCheersSolid className="mx-auto border-2 border-border-header size-[70] p-5" />]} />
+          </section>
+       
       </article>
     </section>
   );
