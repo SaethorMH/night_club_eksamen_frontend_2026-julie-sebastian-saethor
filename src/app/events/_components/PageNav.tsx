@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const PageNav = ({ currentPage }: { currentPage: number }) => {
   return (
-    <div className="flex place-self-center gap-2">
+    <div className="flex m-auto col-[content] place-self-center gap-2 py-8">
       <Link
         href={`/events?page=${currentPage - 1}`}
         className={`${currentPage > 1 ? "" : "hidden"}`}

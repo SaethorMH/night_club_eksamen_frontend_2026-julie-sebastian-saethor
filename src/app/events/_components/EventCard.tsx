@@ -49,10 +49,10 @@ const EventCard = (event: Event) => {
           </span>
           | <span className="uppercase">{event.location}</span>
         </p>
-        <p>{event.description}</p>
+        <p className="mb-4">{event.description}</p>
         <Link
           href={"/events/" + event.slug}
-          className="uppercase place-self-end mt-auto border-t-2 border-b-2 border-(--white) border-solid p-5"
+          className="uppercase place-self-center md:place-self-end my-8 md:mt-auto border-t-2 border-b-2 border-(--white) border-solid p-5"
         >
           read more
         </Link>
@@ -63,7 +63,7 @@ const EventCard = (event: Event) => {
           width={event.asset.width}
           alt={event.asset.alt}
           src={event.asset.url}
-          className="col-[center/full-end] object-cover w-full"
+          className="col-[center/full-end] object-cover w-full -order-1 md:order-1"
         />
       )}
     </article>
