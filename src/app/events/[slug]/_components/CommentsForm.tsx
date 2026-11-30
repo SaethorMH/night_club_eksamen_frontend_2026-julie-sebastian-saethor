@@ -1,6 +1,6 @@
 "use client";
 import type { SubmitEvent } from "react";
-import Button from "@/app/components/global/Button";
+import Button from "@/app/components/buttons/Button";
 import { postComment } from "@/app/actions/actions";
 
 export interface comment {
@@ -42,13 +42,7 @@ export default function CommentsForm({ id }: Props) {
             className="input "
           />
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Your Email"
-            aria-label="Your Email"
-            className="input"
-          />
+          <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" className="input" />
 
           <textarea
             name="content"

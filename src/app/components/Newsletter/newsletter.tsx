@@ -3,7 +3,7 @@ import type { SubmitEvent } from "react";
 import { NewsletterForms } from "@/app/formSchema/formSchema";
 import { email } from "zod";
 import { useState } from "react";
-import Button from "@/app/components/global/Button";
+import Button from "@/app/components/buttons/Button";
 import { postNewsletters } from "@/app/actions/actions";
 
 export default function NewsLetter() {
@@ -63,12 +63,11 @@ export default function NewsLetter() {
           <button type="submit" className=" border-y uppercase px-8 py-3 text-sm hover:cursor-pointer place-self-end text-(--white)">
             SUBSCRIBE
           </button>
-      
         </article>
-            <div className="min-h-10 pt-1">
-            {emailErrors && <p className="text-red-400 text-sm place-self-start"> {emailErrors}</p>}
-            {message && <p className="text-sm place-self-start">{message}</p>}
-          </div>
+        <div className="min-h-10 pt-1">
+          {emailErrors && <p className="text-red-400 text-sm place-self-start"> {emailErrors}</p>}
+          {message && <p className="text-sm place-self-start">{message}</p>}
+        </div>
       </form>
     </section>
   );

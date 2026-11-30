@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
-
+import BookTableButton from "../buttons/BookTableButton";
 const MotionImage = motion.create(Image);
 
 const HeroContent = () => {
@@ -16,17 +16,21 @@ const HeroContent = () => {
           <Image src="/assets/bottom_line_slider/bottom_line.png" width={840} height={70} alt="logo"></Image>
         </motion.div>
 
-        <button className="absolute z-10 mx-auto w-fit right-[35%] flex gap-5">
-          <Link href="/" className="border-2 p-2">
-            View Events
-          </Link>
-          <Link href="/" className="border-2 p-2">
-            Book table
-          </Link>
-        </button>
-      </section>
-    </article>
+<div  className="absolute z-10 top-full right-[35%] flex gap-5  "> 
+      <button className=" border [border-image:linear-gradient(250deg,white,gray)_1] px-2 py-2  w-40 ">
+          View Events
+</button>
+<BookTableButton href="/booktable" />
+</div>
+
+
+       
+    
+    </section>
   );
 };
 
 export default HeroContent;
+
+
+//*border på View Events er lavet med hjælp fra AI*//
