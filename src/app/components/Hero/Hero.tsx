@@ -1,6 +1,6 @@
 import Image from "next/image";
 import HeroContent from "./HeroContent";
-import Animation from "./HeroAnimation"
+import Animation from "./HeroAnimation";
 export function rNumber(rMax: number) {
   return Math.ceil(Math.random() * rMax);
 }

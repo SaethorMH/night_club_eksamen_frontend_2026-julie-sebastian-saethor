@@ -3,17 +3,35 @@ import type { SubmitEvent } from "react";
 import Button from "@/app/components/global/Button";
 import { postComment } from "@/app/actions/actions";
 
-export default function CommentsForm() {
+export interface comment {
+  name: string;
+  eventId: number;
+  content: string;
+  date: string;
+}
+type Props = {
+  id: number;
+};
+
+export default function CommentsForm({ id }: Props) {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
 
     console.log("Comment data", Object.fromEntries(formData.entries()));
+
+    const newComment: comment = {
+      name: formData.get("name") as string,
+      eventId: id,
+      content: formData.get("content") as string,
+      date: Date(),
+    };
+    postComment(newComment);
   }
 
   return (
-    <section className=" bg-black bg-cover bg-center mx-auto w-full max-w-5xl px-6 py-10">
+    <section className="col-[content] py-20">
       <form onSubmit={handleSubmit} noValidate>
         <div className="grid grid-cols-2 gap-4 ">
           <input
@@ -21,6 +39,7 @@ export default function CommentsForm() {
             name="name"
             placeholder="Your Name"
             aria-label="Your Name"
+            className="input text-gray-400"
           />
 
           <input
@@ -28,12 +47,13 @@ export default function CommentsForm() {
             name="email"
             placeholder="Your Email"
             aria-label="Your Email"
+            className="input"
           />
 
           <textarea
             name="content"
             placeholder="Your Comments"
-            className="h-30  md:col-span-2"
+            className="h-30  md:col-span-2 input"
             aria-label="Your Comments"
           />
         </div>
