@@ -5,6 +5,8 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { FaX } from "react-icons/fa6";
+import { GiHamburgerMenu } from "react-icons/gi";
 const MotionImage = motion.create(Image);
 
 const links = [
@@ -40,44 +42,27 @@ export default function Header() {
         <article className=" flex justify-evenly h-full place-items-center m-auto gap-8  ">
           <Logo />
 
-          <button popoverTarget="popover" className="@3xl:hidden ">
-            ≡
+          <button popoverTarget="popover" className="@3xl:hidden cursor-pointer ">
+            <GiHamburgerMenu className="size-10" />
           </button>
-          <div
-            id="popover"
-            popover="auto"
-            className="   bg-(--black) opacity-70 w-screen h-screen open:grid grid-cols-1 text-center gap-1"
-          >
-            <button
-              popoverTarget="popover"
-              popoverTargetAction="hide"
-              className=""
-            >
-              X
+          <div id="popover" popover="auto" className=" bg-(--black)/70 w-screen h-screen open:text-center">
+            <button popoverTarget="popover" popoverTargetAction="hide">
+              <FaX className="size-5 text-(--white:) absolute top-0 right-10 mt-4 cursor-pointer" />
             </button>
-
-            <Link href={"/"}>Home</Link>
-            <Link href={"/"}>Events</Link>
-            <Link href={"/"}>Book Table</Link>
-            <Link href={"/"}>Contact us</Link>
+            <nav className="grid grid-cols-1 gap-7 mt-10 text-2xl cursor-pointer">
+              <Link href={"/"}>Home</Link>
+              <Link href={"/events"}>Events</Link>
+              <Link href={"/booktable"}>Book Table</Link>
+              <Link href={"/contact"}>Contact us</Link>
+            </nav>
           </div>
 
-          <nav
-            className="hidden @3xl:flex justify-evenly place-items-center gap-10 uppercase "
-            onMouseLeave={() => setHovered(null)}
-          >
+          <nav className="hidden @3xl:flex justify-evenly place-items-center gap-10 uppercase " onMouseLeave={() => setHovered(null)}>
             {links.map((link) => {
               const active = link.isActive(currentPath);
               return (
-                <div
-                  key={link.href}
-                  className="relative text-[24px]"
-                  onMouseEnter={() => setHovered(link.href)}
-                >
-                  <RollingLink
-                    href={link.href}
-                    ariacurrent={active ? true : undefined}
-                  >
+                <div key={link.href} className="relative text-[24px]" onMouseEnter={() => setHovered(link.href)}>
+                  <RollingLink href={link.href} ariacurrent={active ? true : undefined}>
                     {link.label}
                   </RollingLink>
 
@@ -91,13 +76,7 @@ export default function Header() {
                         damping: 200,
                       }}
                     >
-                      <MotionImage
-                        src="/assets/bottom_line_slider/bottom_line2.png"
-                        width={200}
-                        height={100}
-                        alt="slider"
-                        className="absolute mx-auto "
-                      />
+                      <MotionImage src="/assets/bottom_line_slider/bottom_line2.png" width={200} height={100} alt="slider" className="absolute mx-auto " />
                     </motion.div>
                   )}
                 </div>
