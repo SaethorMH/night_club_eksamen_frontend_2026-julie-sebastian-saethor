@@ -1,7 +1,7 @@
 "use server";
 import * as z from "zod";
 import { InfoForms } from "../formSchema/formSchema";
-
+import { revalidatePath } from "next/cache";
 export async function Forms(formData: FormData) {
   const name = formData.get("name");
   const email = formData.get("email");
@@ -101,6 +101,9 @@ export async function postComment(comment: { name: string; eventId: number; cont
       date: comment.date,
     }),
   });
+  if(response.ok){
+    revalidatePath("/events/[slug]","page")
+  }
   return response.ok;
 }
 export async function postContact(contact: { name: string; content: string; email: string; date: string }) {
