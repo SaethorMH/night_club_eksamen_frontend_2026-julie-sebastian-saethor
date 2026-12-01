@@ -112,7 +112,7 @@ export default function ContactForm() {
         </div>
 
         <textarea
-          name="content "
+          name="content"
           placeholder="Your Comments"
           className=" h-30 md:col-span-2 input"
         />
