@@ -1,6 +1,7 @@
 import { Event } from "../page";
 import Link from "next/link";
 import Image from "next/image";
+import Button from "@/app/components/buttons/Button";
 const MONTHS = [
   "January",
   "February",
@@ -50,12 +51,15 @@ const EventCard = (event: Event) => {
           | <span className="uppercase">{event.location}</span>
         </p>
         <p className="mb-4">{event.description}</p>
-        <Link
+        {/* <Link
           href={"/events/" + event.slug}
           className="uppercase place-self-center md:place-self-end my-8 md:mt-auto border-t-2 border-b-2 border-(--white) border-solid p-5"
         >
           read more
-        </Link>
+        </Link> */}
+        <div className="place-self-center md:place-self-end">
+          <Button text="read more" link={"/events/" + event.slug} />
+        </div>
       </div>
       {event.id % 2 == 0 && (
         <Image

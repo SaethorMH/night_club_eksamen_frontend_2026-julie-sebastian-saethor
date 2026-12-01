@@ -3,6 +3,7 @@ import { Asset } from "../../page";
 import Image from "next/image";
 import { MONTHS } from "./EventComment";
 import Link from "next/link";
+import Button from "@/app/components/buttons/Button";
 type Props = {
   event: Event;
 };
@@ -32,12 +33,16 @@ const EventDetailsSection = ({ event }: Props) => {
         height={event.heroAsset.height}
         className="w-full col-[full]"
       />
-      <Link
+      {/* <Link
         href={`/booktable?eventId=${event.id}`}
         className="uppercase block sticky top-45 ml-auto backdrop-blur-xs mt-8  bg-[rbga(0,0,0,0.5)] col-[content] border-t-2 border-b-2 border-(--white) border-solid p-5"
       >
         Book Now
-      </Link>
+      </Link> */}
+      <div className=" sticky top-45 ml-auto mt-8    col-[content]">
+        <Button link={`/booktable?eventId=${event.id}`} text="Book Now" />
+      </div>
+
       <article className=" grid-cols-subgrid justify-evenly gap-4 py-20 grid  col-[content]">
         <h2 className="col-[content]">{event.title}</h2>
         <div className="flex gap-4 uppercase col-[content]">
