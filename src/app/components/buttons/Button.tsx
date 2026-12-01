@@ -45,7 +45,7 @@ const Button = ({ text, link }: ButtonProps) => {
         initial="rest"
         animate="rest"
         whileHover="hover"
-        className="relative backdrop-blur-xs bg-[rbga(0,0,0,0.5)] uppercase w-fit min-w-30 hover:cursor-pointer p-4 text-sm text-(--white) transition-colors duration-300 hover:text-(--pink)"
+        className="relative active:scale-90 backdrop-blur-xs bg-[rbga(0,0,0,0.5)] uppercase w-fit min-w-30 hover:cursor-pointer p-4 text-sm text-(--white) transition-all duration-100 hover:text-(--pink)"
       >
         <Line side="top" />
         {text}
@@ -60,7 +60,7 @@ const Button = ({ text, link }: ButtonProps) => {
       initial="rest"
       animate="rest"
       whileHover="hover"
-      className="relative backdrop-blur-xs bg-[rbga(0,0,0,0.5)] uppercase w-fit min-w-30 hover:cursor-pointer p-4 text-sm text-(--white) transition-colors duration-300 hover:text-(--pink)"
+      className="relative active:scale-90 backdrop-blur-xs bg-[rbga(0,0,0,0.5)] uppercase w-fit min-w-30 hover:cursor-pointer p-4 text-sm text-(--white) transition-all duration-100 hover:text-(--pink)"
     >
       <Line side="top" />
       {text}
