@@ -64,6 +64,9 @@ export default function CommentsForm({ id }: Props) {
       date: Date(),
     };
     postComment(newComment);
+ 
+ 
+ 
   }
 
   return (
