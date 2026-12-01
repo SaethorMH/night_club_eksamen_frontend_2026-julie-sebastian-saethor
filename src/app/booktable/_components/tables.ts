@@ -9,10 +9,10 @@ export interface Reservation {
   name: string;
   email: string;
   table: string;
-  date: string;
-  phone: string;
+  guests: string;
   eventId: number;
-  id: number;
+  phone: string;
+  date: string;
 }
 
 export const tables: Table[] = [
