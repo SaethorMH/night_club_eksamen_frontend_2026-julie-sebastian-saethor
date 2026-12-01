@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Event } from "@/app/events/page";
 import SectionTitle from "../global/SectionTitle";
 import * as motion from "motion/react-client";
+import Link from "next/link";
 
 async function getEvents() {
   const response = await fetch(API_URL + "events");
@@ -57,8 +58,17 @@ export default async function Section2() {
               (e: Event) =>
                 e.isFeatured && (
                   <div key={e.id}>
-                    <motion.div initial="initial" whileHover="hovering" className="relative">
-                      <Image height={e.asset.height} width={e.asset.width} alt={e.asset.alt} src={e.asset.url} />
+                    <motion.div
+                      initial="initial"
+                      whileHover="hovering"
+                      className="relative"
+                    >
+                      <Image
+                        height={e.asset.height}
+                        width={e.asset.width}
+                        alt={e.asset.alt}
+                        src={e.asset.url}
+                      />
 
                       <motion.div
                         variants={{
@@ -75,8 +85,16 @@ export default async function Section2() {
                           }}
                           transition={{ duration: 0.2 }}
                         >
-                          <div style={CornerShapeLeftTop} className=" size-20 rotate-180 "></div>
-                          <button className="grid mx-auto mt-5 bg-(--pink) p-3">Book now</button>
+                          <div
+                            style={CornerShapeLeftTop}
+                            className=" size-20 rotate-180 "
+                          ></div>
+                          <Link
+                            href={"/booktable?eventId=" + e.id}
+                            className="grid mx-auto max-w-fit mt-5 bg-(--pink) uppercase p-3"
+                          >
+                            Book now
+                          </Link>
                         </motion.div>
                         <section className="bg-(--black)/70 absolute bottom-0 max-inline-xl px-5 ">
                           <h2>{e.title}</h2>
@@ -97,7 +115,10 @@ export default async function Section2() {
                             }}
                             transition={{ duration: 0.2 }}
                           >
-                            <div style={CornerShapeRightBottom} className=" size-20  rotate-180 "></div>
+                            <div
+                              style={CornerShapeRightBottom}
+                              className=" size-20  rotate-180 "
+                            ></div>
                           </motion.div>
                         </motion.div>
                       </motion.div>

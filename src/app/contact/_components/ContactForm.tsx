@@ -18,7 +18,7 @@ export default function ContactForm() {
   const [nameErrors, setNameErrors] = useState<string[]>([]);
   const [emailErrors, setEmailErrors] = useState<string[]>([]);
 
-  function handleSumit(event: SubmitEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
@@ -76,7 +76,7 @@ export default function ContactForm() {
   return (
     <section className=" bg-black bg-cover bg-center mx-auto w-full max-w-5xl px-6 py-10">
       <form
-        onSubmit={handleSumit}
+        onSubmit={handleSubmit}
         noValidate
         className="mx-auto w-full max-w-md flex flex-col "
       >
