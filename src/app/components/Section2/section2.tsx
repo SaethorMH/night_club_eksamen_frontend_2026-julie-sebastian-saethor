@@ -2,6 +2,7 @@ import { API_URL } from "@/config";
 import Image from "next/image";
 import { Event } from "@/app/events/page";
 import SectionTitle from "../global/SectionTitle";
+import BookTableButton from "../buttons/BookTableButton";
 import * as motion from "motion/react-client";
 import Link from "next/link";
 
@@ -21,6 +22,7 @@ const CornerShapeRightBottom = {
   borderBottomRightRadius: "5rem",
   cornerBottomRightShape: "bevel",
 };
+
 export default async function Section2() {
   const events = await getEvents();
   const MONTHS = [
@@ -48,6 +50,7 @@ export default async function Section2() {
 
     return date + " " + month + "   " + time + " ";
   };
+
   return (
     <section className=" bg-[url('/assets/background_images/slider_bg_overlay.png')] bg-fixed py-20 grid grid-cols-subgrid bg-cover">
       <SectionTitle title="Featured events" />
@@ -98,7 +101,9 @@ export default async function Section2() {
                         </motion.div>
                         <section className="bg-(--black)/70 absolute bottom-0 max-inline-xl px-5 ">
                           <h2>{e.title}</h2>
-                          <p>{e.description}</p>
+                          <p className="text-sm @3xl:text-base">
+                            {e.description}
+                          </p>
                         </section>
                         <motion.div
                           className="absolute bottom-0 right-0"
@@ -128,6 +133,7 @@ export default async function Section2() {
                       <p>{Dates(e)}</p>
                       <p>{e.location}</p>
                     </section>
+                    <div className="flex justify-center gap-5 @3xl:hidden"></div>
                   </div>
                 ),
             )}

@@ -16,13 +16,13 @@ export interface Gallery {
   asset: Asset;
   description: string;
 }
-
+/* AI hjalp med at forslå at bruge Promise til at fortælle typescript hvordan den skulle læse dataen. */
 async function getGallery(): Promise<Gallery[]> {
   const response = await fetch(API_URL + "gallery");
   const data = await response.json();
   return data;
 }
-
+/* Lavet med AI */
 const spans = [
   "col-span-3",
   "col-span-3",
@@ -46,15 +46,13 @@ export default async function Section3() {
     borderBottomRightRadius: "5rem",
     cornerBottomRightShape: "bevel",
   };
-  
 
-  
-  
+  /* AI hjalp med opsætningen til pc versionen af grid colonnerne og højden.  */
   return (
     <section className="col-[full] grid grid-cols-subgrid py-20">
       <SectionTitle title="Night club Gallery" />
-      
-        <section className="grid grid-cols-12 grid-rows-2 gap-1 h-150 p-2 col-[full]">
+      <div className="@container col-[full]">
+        <section className="grid grid-cols-1 h-300 m-5 @3xl:grid @3xl:grid-cols-12  @3xl:grid-rows-2 gap-1 @3xl:h-150 p-2 ">
           {gallery.slice(0, spans.length).map((g, i) => (
             <motion.section key={g.id} className={`relative overflow-hidden ${spans[i]}`} initial="initial" whileHover="hovering" whileInView="inview" viewport={{ once: true }}>
               <button command="show-modal" commandfor={`modal-${g.id}`}></button>
@@ -101,7 +99,7 @@ export default async function Section3() {
             </motion.section>
           ))}
         </section>
-     
+      </div>
     </section>
   );
 }
