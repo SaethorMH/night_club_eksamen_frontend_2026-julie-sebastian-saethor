@@ -177,7 +177,7 @@ export default function BookingForm({ selectedTableId }: Props) {
         <span></span>
 
         <div className=" flex flex-row place-self-end">
-          <button type="submit">Reseve table</button>
+          <Button text="Reserve" />
         </div>
       </form>
     </section>

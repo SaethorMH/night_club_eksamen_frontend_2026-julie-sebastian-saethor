@@ -42,7 +42,13 @@ export default function CommentsForm({ id }: Props) {
             className="input "
           />
 
-          <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" className="input" />
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            aria-label="Your Email"
+            className="input"
+          />
 
           <textarea
             name="content"
@@ -53,12 +59,13 @@ export default function CommentsForm({ id }: Props) {
         </div>
 
         <div className="mt-4 flex justify-end">
-          <button
+          {/* <button
             type="submit"
             className=" border-y uppercase px-8 py-3 text-sm text-(--white)"
           >
             Submit
-          </button>
+          </button> */}
+          <Button text="Submit" />
         </div>
       </form>
     </section>
