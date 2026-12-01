@@ -7,19 +7,25 @@ export function rNumber(rMax: number) {
 const rImage = rNumber(2);
 export default function Hero() {
   return (
-    <>
-      <article className=" @container relative  -order-1">
-        <Animation>
-               <div className=" absolute inset-0 bg-(--black) opacity-70 "></div>
-          <Image src={`/assets/background_images/header_bg_` + rImage + `.jpg`} width={1920} height={900} alt="headerimage" className="hidden @3xl:block" />
-          <Image src={`/assets/background_images/header_bg_` + rImage + `.jpg`} width={1920} height={900} alt="headerimage" className="@3xl:hidden w-full h-225 object-cover" />
-       </Animation>
-<HeroContent />
-      </article>
-    </>
+    <article className="  grid grid-cols-subgrid col-[full] grid-rows-1 -order-1">
+      <Animation>
+        <div className=" col-[full] row-1 z-1 bg-(--black) opacity-70 "></div>
+        <Image
+          src={`/assets/background_images/header_bg_` + rImage + `.jpg`}
+          width={1920}
+          height={900}
+          alt="headerimage"
+          className="col-[full] row-1 hidden @3xl:block h-screen object-cover"
+        />
+        <Image
+          src={`/assets/background_images/header_bg_` + rImage + `.jpg`}
+          width={1920}
+          height={900}
+          alt="headerimage"
+          className="@3xl:hidden col-[full] row-1 h-screen object-cover"
+        />
+      </Animation>
+      <HeroContent />
+    </article>
   );
 }
-
-
-
-
