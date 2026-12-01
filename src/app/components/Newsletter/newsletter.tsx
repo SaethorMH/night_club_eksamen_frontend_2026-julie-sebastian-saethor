@@ -66,7 +66,7 @@ export default function NewsLetter() {
       <form
         onSubmit={handleSumit}
         noValidate
-        className="mx-auto w-full  flex flex-col p-10"
+        className="mx-auto w-fit  flex flex-col p-10"
       >
         <article className="flex flex-row gap-7 justify-center">
           <input
@@ -82,10 +82,11 @@ export default function NewsLetter() {
           </button> */}
           <Button text="Subscribe" />
         </article>
-        <div className="min-h-10 pt-1 flex flex-row gap-7 justify-center">
-          {emailErrors && <p className="text-red-400 text-sm"> {emailErrors}</p>}
+        <div className=" pt-1 ">
+          {emailErrors && (
+            <p className="text-red-400 text-sm"> {emailErrors}</p>
+          )}
           {message && <p className="text-sm">{message}</p>}
-          <span className="w-[30%]"></span>
         </div>
       </form>
     </section>
