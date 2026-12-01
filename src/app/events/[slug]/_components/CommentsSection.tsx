@@ -2,6 +2,9 @@ import { getComments } from "@/app/actions/actions";
 import EventComment from "./EventComment";
 import { number } from "zod";
 
+
+
+
 export interface Comment {
   id: number;
   eventId: number;

@@ -2,12 +2,13 @@
 import { useState } from "react";
 import TableOverview from "./TableOverview";
 import BookingForm from "./BookingForm";
-
+import { Event } from "@/app/events/page";
 type Props = {
   bookedTableIds: string[];
+  allEvents: Event[];
 };
 
-const BookingSection = ({ bookedTableIds }: Props) => {
+const BookingSection = ({ bookedTableIds, allEvents }: Props) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   return (
@@ -17,7 +18,7 @@ const BookingSection = ({ bookedTableIds }: Props) => {
         selectedId={selectedId}
         onSelect={setSelectedId}
       />
-      <BookingForm selectedTableId={selectedId} />
+      <BookingForm selectedTableId={selectedId} allEvents={allEvents} />
     </>
   );
 };
