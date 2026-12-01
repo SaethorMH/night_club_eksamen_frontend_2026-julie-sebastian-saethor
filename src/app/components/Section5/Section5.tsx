@@ -47,7 +47,7 @@ const nextSlide = () => {
           <div style={CornerShapeLeftTop} className="size-20 rotate-180 absolute top-[8%]"></div>
           <div style={CornerShapeRightBottom} className="size-20 rotate-180 absolute right-0 bottom-[6.5%] "></div>
         </section>
-        <div className="mx-auto flex justify-center ">
+        <div className="mx-auto flex justify-center gap-5 mt-3 ">
           <button onClick={previousSlide}>
             <MdOutlineArrowLeft className="size-10 cursor-pointer  border-2" />
           </button>

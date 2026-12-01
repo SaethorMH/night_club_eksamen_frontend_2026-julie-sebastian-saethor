@@ -5,6 +5,8 @@ import { PiCallBell } from "react-icons/pi";
 import { ReactNode } from "react";
 import { LiaGlassCheersSolid } from "react-icons/lia";
 import SectionTitle from "../global/SectionTitle";
+
+  /* AI hjalp med opsætningen af Cornershape i react og hvordan den kunne bruges */
 const CornerShapeLeftTop = {
   backgroundColor: "var(--pink)",
   borderTopLeftRadius: "5rem",
@@ -31,13 +33,10 @@ function Hover({
   icons: string[];
   intro: string;
   reactIcons: ReactNode[];
+  /* AI hjalp med foreslag til at bruge REACTnode til reactikonerne */
 }) {
   return (
-    <motion.div
-      initial="initial"
-      whileHover="hovering"
-      className="relative overflow-hidden cursor-pointer "
-    >
+    <motion.div initial="initial" whileHover="hovering" className="relative cursor-pointer ">
       <Image src={src} width={459} height={573} alt={alt} />
 
       <motion.div
@@ -55,10 +54,7 @@ function Hover({
           }}
           transition={{ duration: 0.2 }}
         >
-          <div
-            style={CornerShapeLeftTop}
-            className=" size-20 rotate-180 "
-          ></div>
+          <div style={CornerShapeLeftTop} className=" size-20 rotate-180 "></div>
         </motion.div>
         <motion.div
           className="absolute bottom-0 right-0"
@@ -68,10 +64,7 @@ function Hover({
           }}
           transition={{ duration: 0.2 }}
         >
-          <div
-            style={CornerShapeRightBottom}
-            className=" size-20  rotate-180 "
-          ></div>
+          <div style={CornerShapeRightBottom} className=" size-20  rotate-180 "></div>
         </motion.div>
         <motion.div
           variants={{
@@ -81,14 +74,7 @@ function Hover({
           transition={{ duration: 0.3, ease: "easeInOut" }}
         >
           {icons.map((icon) => (
-            <Image
-              key={icon}
-              src={icon}
-              width={70}
-              height={70}
-              alt="icon"
-              className=" mx-auto mt-5 border-2 border-border-header p-5 "
-            />
+            <Image key={icon} src={icon} width={70} height={70} alt="icon" className=" mx-auto mt-5 border-2 border-border-header p-5 " />
           ))}
         </motion.div>
         <motion.div
@@ -129,7 +115,7 @@ export default function Section1() {
     <section className="bg-[url('/assets/background_images/pattern_bg.jpg')] bg-fixed grid grid-cols-subgrid py-20">
       <SectionTitle title="Welcome in nightclub" />
       <article className=" col-[full] grid grid-cols-subgrid">
-        <section className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-10 py-10 col-[content]">
+        <section className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] m-5 gap-10 py-10 col-[content]">
             <Hover
               src="/assets/content/thumb1.jpg"
               alt="dinnertable"
