@@ -82,14 +82,10 @@ export default function NewsLetter() {
           </button> */}
           <Button text="Subscribe" />
         </article>
-        <div className="min-h-10 pt-1">
-          {emailErrors && (
-            <p className="text-red-400 text-sm place-self-start">
-              {" "}
-              {emailErrors}
-            </p>
-          )}
-          {message && <p className="text-sm place-self-start">{message}</p>}
+        <div className="min-h-10 pt-1 flex flex-row gap-7 justify-center">
+          {emailErrors && <p className="text-red-400 text-sm"> {emailErrors}</p>}
+          {message && <p className="text-sm">{message}</p>}
+          <span className="w-[30%]"></span>
         </div>
       </form>
     </section>
