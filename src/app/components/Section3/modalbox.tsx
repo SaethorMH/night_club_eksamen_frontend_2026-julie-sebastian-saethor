@@ -27,6 +27,7 @@ type Props = {
   image: Gallery[];
  
 };
+ /* AI hjalp med dette forslag til at få dialog til at virke med Typescript */
 declare module "react" {
   interface ButtonHTMLAttributes<T> {
     command?: string;
@@ -40,7 +41,7 @@ declare module "react" {
 
 
 
-
+  /* AI er brugt halvt her. AI hjalp med opsætningen og forslag af findIndex, men betingelserne i next og prevslide kommer fra research */
 export default function Modalbox({ g, image }: Props) {
   const firstIndex = image.findIndex((img) => img.id === g.id)
   const [slide, setSlide] = useState(firstIndex);

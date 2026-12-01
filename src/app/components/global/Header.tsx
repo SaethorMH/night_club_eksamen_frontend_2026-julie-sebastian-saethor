@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { FaX } from "react-icons/fa6";
 import { GiHamburgerMenu } from "react-icons/gi";
+import { boolean } from "zod";
 const MotionImage = motion.create(Image);
 
 const links = [
@@ -36,6 +37,7 @@ export default function Header() {
   const activeHref = links.find((l) => l.isActive(currentPath))?.href ?? null;
   const underlineAt = hovered ?? activeHref;
 
+
   return (
     <div className="bg-(--pink) grid grid-cols-subgrid sticky top-0 col-[full] z-50">
       <header className=" @container grid-cols-subgrid col-[full]  bg-(--black) py-3 border-t-2 border-b-2 h-31 border-border-header ">
@@ -45,7 +47,7 @@ export default function Header() {
           <button popoverTarget="popover" className="@3xl:hidden cursor-pointer ">
             <GiHamburgerMenu className="size-10" />
           </button>
-          <div id="popover" popover="auto" className=" bg-(--black)/70 w-screen h-screen open:text-center">
+          <div id="popover" popover="auto" onClick={(e) => e.currentTarget.hidePopover()} className=" backdrop:bg-(--black)/70 bg-transparent w-screen h-screen open:text-center">
             <button popoverTarget="popover" popoverTargetAction="hide">
               <FaX className="size-5 text-(--white:) absolute top-0 right-10 mt-4 cursor-pointer" />
             </button>
