@@ -6,7 +6,7 @@ export async function Forms(formData: FormData) {
   const name = formData.get("name");
   const email = formData.get("email");
   const table = formData.get("table");
-  const pax = formData.get("pax");
+  const guests = formData.get("guests");
   const date = formData.get("date");
   const phone = formData.get("phone");
 
@@ -14,7 +14,7 @@ export async function Forms(formData: FormData) {
     name,
     email,
     table,
-    pax,
+    guests,
     date,
     phone,
   });
@@ -90,12 +90,7 @@ export async function postNewsletters(email: string) {
   });
   return response.ok;
 }
-export async function postComment(comment: {
-  name: string;
-  eventId: number;
-  content: string;
-  date: string;
-}) {
+export async function postComment(comment: { name: string; eventId: number; content: string; date: string }) {
   const response = await fetch(API_URL + "comments", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -108,12 +103,7 @@ export async function postComment(comment: {
   });
   return response.ok;
 }
-export async function postContact(contact: {
-  name: string;
-  content: string;
-  email: string;
-  date: string;
-}) {
+export async function postContact(contact: { name: string; content: string; email: string; date: string }) {
   const response = await fetch(API_URL + "contact_messages", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -122,6 +112,23 @@ export async function postContact(contact: {
       content: contact.content,
       email: contact.email,
       date: contact.date,
+    }),
+  });
+  return response.ok;
+}
+
+export async function postBooking(bookTable: { name: string; email: string; table: number; guests: number; eventId: number; phone: number; date: string }) {
+  const response = await fetch(API_URL + "reservations", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      eventId: bookTable.eventId,
+      name: bookTable.name,
+      date: bookTable.date,
+      email: bookTable.email,
+      table: bookTable.table,
+      guests: bookTable.guests,
+      phone: bookTable.phone,
     }),
   });
   return response.ok;
