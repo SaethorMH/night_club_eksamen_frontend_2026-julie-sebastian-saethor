@@ -3,128 +3,104 @@ import type { SubmitEvent } from "react";
 import Button from "@/app/components/buttons/Button";
 import { InfoForms } from "@/app/formSchema/formSchema";
 import { useState } from "react";
-import { email } from "zod";
-
-export interface comment {
-  name: string;
-  email: string;
-  table: number;
-  guests: number;
-  eventId: number;
-  phone: number;
-  date: string;
-}
+import { email, success } from "zod";
+import { Reservation } from "./tables";
+import { Event } from "@/app/events/page";
+import { postBooking } from "@/app/actions/actions";
 
 type Props = {
   selectedTableId: string | null;
+  allEvents : Event[];
 };
-export default function BookingForm({ selectedTableId }: Props) {
+export default function BookingForm({ selectedTableId, allEvents }: Props) {
   const [nameErrors, setNameErrors] = useState<string[]>([]);
   const [emailErrors, setEmailErrors] = useState<string[]>([]);
   const [tableErrors, setTableErrors] = useState<string[]>([]);
   const [guestsErrors, setGuestsErrors] = useState<string[]>([]);
   const [dateErrors, setDateErrors] = useState<string[]>([]);
   const [phoneErrors, setPhoneErrors] = useState<string[]>([]);
+  const [peventIdErrors, setEventIdErrors] = useState<string[]>([]);
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
+  const [message, setMessage] = useState("");
 
-    const formData = new FormData(event.currentTarget);
-    const result = InfoForms.safeParse({
-      name: formData.get("name"),
-      email: formData.get("email"),
-      table: formData.get("table"),
-      guests: formData.get("guests"),
-      date: formData.get("date"),
-      phone: formData.get("phone"),
-    });
 
-    if (!result.success) {
-      const nameErrors = result.error.issues.filter((issue) => issue.path[0] === "name").map((issue) => issue.message);
-      const emailErrors = result.error.issues.filter((issue) => issue.path[0] === "email").map((issue) => issue.message);
-      const tableErrors = result.error.issues.filter((issue) => issue.path[0] === "table").map((issue) => issue.message);
-      const guestsErrors = result.error.issues.filter((issue) => issue.path[0] === "guests").map((issue) => issue.message);
-      const dateErrors = result.error.issues.filter((issue) => issue.path[0] === "date").map((issue) => issue.message);
-      const phoneErrors = result.error.issues.filter((issue) => issue.path[0] === "phone").map((issue) => issue.message);
 
-      setNameErrors(nameErrors);
-      setEmailErrors(emailErrors);
-      setTableErrors(tableErrors);
-      setGuestsErrors(guestsErrors);
-      setDateErrors(dateErrors);
-      setPhoneErrors(phoneErrors);
 
-      console.log("Error:", result.error.issues[0]?.message);
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const formData = new FormData(form);
 
-      return;
-    }
+  const eventId = String(formData.get("eventId") ?? "");
+  const selectedEvent = allEvents.find((e) => String(e.id) === eventId);
 
-    {
-      nameErrors.map((error, index) => (
-        <p key={index} className="text-red-400 text-sm">
-          {error}
-        </p>
-      ));
-    }
-    {
-      emailErrors.map((error, index) => (
-        <p key={index} className="text-red-400 text-sm">
-          {error}
-        </p>
-      ));
-    }
-
-    {
-      tableErrors.map((error, index) => (
-        <p key={index} className="text-red-400 text-sm">
-          {error}
-        </p>
-      ));
-    }
-
-    {
-      guestsErrors.map((error, index) => (
-        <p key={index} className="text-red-400 text-sm">
-          {error}
-        </p>
-      ));
-    }
-    {
-      dateErrors.map((error, index) => (
-        <p key={index} className="text-red-400 text-sm">
-          {error}
-        </p>
-      ));
-    }
-    {
-      phoneErrors.map((error, index) => (
-        <p key={index} className="text-red-400 text-sm">
-          {error}
-        </p>
-      ));
-    }
-
-    setNameErrors([]);
-    setEmailErrors([]);
-    setTableErrors([]);
-    setGuestsErrors([]);
-    setDateErrors([]);
-    setPhoneErrors([]);
-
-    console.log("Zod resultat:", result.data.name);
-
-    console.log("Booking data", Object.fromEntries(formData.entries()));
-
-    //  const ok = postBooking(result.data.email);
-    //     setMessage(ok ? "We've received your reservation. We can't wait to party with you!" : "Could not book your table.");
-    //     if (ok) form.reset();
+  if (!selectedEvent) {
+    setEventIdErrors(["Choose a night"]);
+    return;
   }
+  setEventIdErrors([]);
+
+  const result = InfoForms.safeParse({
+    name: formData.get("name"),
+    email: formData.get("email"),
+    table: formData.get("table"),
+    guests: formData.get("guests"),
+    date: selectedEvent.date,
+    phone: formData.get("phone"),
+    eventId: selectedEvent.id, // keeps whatever type your Event uses
+  });
+
+ if (!result.success) {
+  console.log("Validation issues:", result.error.issues);
+
+  const errorsFor = (field: string) =>
+    result.error.issues.filter((i) => i.path[0] === field).map((i) => i.message);
+
+  setNameErrors(errorsFor("name"));
+  setEmailErrors(errorsFor("email"));
+  setTableErrors(errorsFor("table"));
+  setGuestsErrors(errorsFor("guests"));
+  setDateErrors(errorsFor("date"));
+  setPhoneErrors(errorsFor("phone"));
+  setEventIdErrors(errorsFor("eventId"));
+  return;
+}
+
+// success: clear everything
+setNameErrors([]);
+setEmailErrors([]);
+setTableErrors([]);
+setGuestsErrors([]);
+setDateErrors([]);
+setPhoneErrors([]);
+setEventIdErrors([]);
+
+  const newBooking: Reservation = {
+    name: result.data.name,
+    email: result.data.email,
+    table: result.data.table,
+    guests: String(result.data.guests),
+    date: selectedEvent.date,
+    phone: result.data.phone,
+    eventId: result.data.eventId,
+  };
+
+  try {
+    const ok = await postBooking(newBooking);
+    console.log("postBooking returned:", ok);
+    setMessage(ok ? "We've received your reservation. We can't wait to party with you!" : "Could not book your table.");
+    if (ok) form.reset();
+  } catch (err) {
+    console.error("postBooking threw:", err);
+    setMessage("Something went wrong.");
+  }
+}
 
   return (
     <section className=" col-[content] bg-black bg-cover bg-center mx-auto w-full max-w-5xl px-6 py-10">
       <h2 className="font-bold py-5">Book a table</h2>
 
-      <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4 text-gray-600">
+      <form onSubmit={handleSubmit} noValidate id="form" className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4 text-gray-400">
         <div className="grid grid-cols-1">
           <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" className="input" />
           {nameErrors && <p className="text-red-400 text-sm"> {nameErrors}</p>}
@@ -158,27 +134,33 @@ export default function BookingForm({ selectedTableId }: Props) {
 
           {tableErrors && <p className="text-red-400 text-sm"> {tableErrors}</p>}
         </div>
+
         <div className="grid grid-cols-1">
           <input type="number" name="guests" placeholder="Number Of Guests" className="input" />
           {guestsErrors && <p className="text-red-400 text-sm"> {guestsErrors}</p>}
         </div>
-        <div className="grid grid-cols-1">
-          <input type="date" name="date" aria-label="Choose Night" placeholder="Choose Night" className="input text-gray-400" />
 
-          {dateErrors && <p className="text-red-400 text-sm"> {dateErrors}</p>}
+        <div className="grid grid-cols-1">
+          <select name="eventId" aria-label="Choose Night" className="input text-gray-400">
+            <option value="">Choose Night</option>
+            {allEvents.map((e)=> 
+            <option key={e.id} value={e.id}>{e.title}</option>)}
+          </select>
+
+
         </div>
         <div className="grid grid-cols-1">
           <input type="tel" name="phone" placeholder="Your Contact Number" aria-label="Your Contact Number" className="input" />
 
           {phoneErrors && <p className="text-red-400 text-sm"> {phoneErrors}</p>}
         </div>
-
         <textarea name="comment" placeholder="Your Comments" className="md:col-span-2 input" />
         <span></span>
 
         <div className=" flex flex-row place-self-end">
           <Button text="Reserve" />
         </div>
+        {message && <p className="text-sm">{message}</p>}
       </form>
     </section>
   );

@@ -2,6 +2,8 @@
 import * as z from "zod";
 import { InfoForms } from "../formSchema/formSchema";
 
+import { Reservation } from "../booktable/_components/tables";
+
 export async function Forms(formData: FormData) {
   const name = formData.get("name");
   const email = formData.get("email");
@@ -117,18 +119,18 @@ export async function postContact(contact: { name: string; content: string; emai
   return response.ok;
 }
 
-export async function postBooking(bookTable: { name: string; email: string; table: number; guests: number; eventId: number; phone: number; date: string }) {
+export async function postBooking(Reservation: Reservation) {
   const response = await fetch(API_URL + "reservations", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      eventId: bookTable.eventId,
-      name: bookTable.name,
-      date: bookTable.date,
-      email: bookTable.email,
-      table: bookTable.table,
-      guests: bookTable.guests,
-      phone: bookTable.phone,
+      eventId: Reservation.eventId,
+      name: Reservation.name,
+      date: Reservation.date,
+      email: Reservation.email,
+      table: Reservation.table,
+      guests: Reservation.guests,
+      phone: Reservation.phone,
     }),
   });
   return response.ok;
