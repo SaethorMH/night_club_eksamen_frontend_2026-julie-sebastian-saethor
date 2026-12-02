@@ -6,9 +6,10 @@ import { Event } from "@/app/events/page";
 type Props = {
   bookedTableIds: string[];
   allEvents: Event[];
+  eventId: string;
 };
 
-const BookingSection = ({ bookedTableIds, allEvents }: Props) => {
+const BookingSection = ({ bookedTableIds, allEvents, eventId }: Props) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   return (
@@ -18,7 +19,13 @@ const BookingSection = ({ bookedTableIds, allEvents }: Props) => {
         selectedId={selectedId}
         onSelect={setSelectedId}
       />
-      <BookingForm selectedTableId={selectedId} allEvents={allEvents} />
+      <BookingForm
+        selectedTableId={selectedId}
+        bookedTableIds={bookedTableIds}
+        onSelect={setSelectedId}
+        allEvents={allEvents}
+        eventId={eventId}
+      />
     </>
   );
 };
