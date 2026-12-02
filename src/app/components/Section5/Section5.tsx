@@ -44,8 +44,8 @@ const nextSlide = () => {
               return <video key={s} src={s} className="w-full object-cover shrink-0" autoPlay muted loop playsInline />;
             })}
           </div>
-          <div style={CornerShapeLeftTop} className="size-20 rotate-180 absolute top-[8%]"></div>
-          <div style={CornerShapeRightBottom} className="size-20 rotate-180 absolute right-0 bottom-[6.5%] "></div>
+          <div style={CornerShapeLeftTop} className="size-20 rotate-180 absolute inset-0"></div>
+          <div style={CornerShapeRightBottom} className="size-20 rotate-180 absolute bottom-0 right-0"></div>
         </section>
         <div className="mx-auto flex justify-center gap-5 mt-3 ">
           <button onClick={previousSlide}>

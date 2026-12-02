@@ -1,8 +1,9 @@
-import { API_URL } from "@/config";
+import { getGallery } from "@/app/actions/actions";
 import Image from "next/image";
 import SectionTitle from "../global/SectionTitle";
 import * as motion from "motion/react-client";
 import Modalbox from "./modalbox";
+
 
 export interface Asset {
   url: string;
@@ -16,12 +17,8 @@ export interface Gallery {
   asset: Asset;
   description: string;
 }
-/* AI hjalp med at forslå at bruge Promise til at fortælle typescript hvordan den skulle læse dataen. */
-async function getGallery(): Promise<Gallery[]> {
-  const response = await fetch(API_URL + "gallery");
-  const data = await response.json();
-  return data;
-}
+
+
 /* Lavet med AI */
 const spans = [
   "col-span-3",
@@ -53,7 +50,7 @@ export default async function Section3() {
       <SectionTitle title="Night club Gallery" />
       <div className="@container col-[full]">
         <section className="grid grid-cols-1 h-300 m-5 @3xl:grid @3xl:grid-cols-12  @3xl:grid-rows-2 gap-1 @3xl:h-150 p-2 ">
-          {gallery.slice(0, spans.length).map((g, i) => (
+          {gallery.slice(0, spans.length).map((g:Gallery, i:number) => (
             <motion.section key={g.id} className={`relative overflow-hidden ${spans[i]}`} initial="initial" whileHover="hovering" whileInView="inview" viewport={{ once: true }}>
               <button command="show-modal" commandfor={`modal-${g.id}`}></button>
 
@@ -65,7 +62,7 @@ export default async function Section3() {
                 transition={{ duration: 0.8, delay: 0.5 }}
                 className="absolute inset-0"
               >
-                <Image src={API_URL + g.asset.url} alt={g.asset.alt} fill className="object-cover" />
+                <Image src={g.asset.url} alt={g.asset.alt} fill className="object-cover" />
               </motion.div>
               <motion.div
                 variants={{

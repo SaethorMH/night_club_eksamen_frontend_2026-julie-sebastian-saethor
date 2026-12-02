@@ -4,7 +4,6 @@ import type { SubmitEvent } from "react";
 import Button from "@/app/components/buttons/Button";
 import { InfoForms } from "@/app/formSchema/valibotSchema";
 import { useState } from "react";
-import { email, success } from "zod";
 import { Reservation } from "./tables";
 import { Event } from "@/app/events/page";
 import { postBooking } from "@/app/actions/actions";
@@ -93,7 +92,11 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
     try {
       const ok = await postBooking(newBooking);
       console.log("postBooking returned:", ok);
-      setMessage(ok ? "We've received your reservation. We can't wait to party with you!" : "Could not book your table.");
+      setMessage(
+        ok
+          ? "We've received your reservation. We can't wait to party with you!"
+          : "Could not book. You are too many for this table.",
+      );
       if (ok) {
         form.reset();
         router.refresh();
@@ -108,7 +111,13 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
     <section className=" col-[content] bg-black bg-cover bg-center mx-auto w-full max-w-5xl px-6 py-10">
       <h2 className="font-bold py-5">Book a table</h2>
 
-      <form onSubmit={handleSubmit} noValidate id="form" className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4 text-gray-400">
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        id="form"
+        // className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4"
+        className="grid  gap-4 grid-cols-2 "
+      >
         <div className="grid grid-cols-1">
           <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" className="input" />
           {nameErrors && <p className="text-red-400 text-sm"> {nameErrors}</p>}
@@ -119,7 +128,12 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
           {emailErrors && <p className="text-red-400 text-sm"> {emailErrors}</p>}
         </div>
         <div className="grid grid-cols-1">
-          <select name="table" value={selectedTableId ?? ""} onChange={(e) => onSelect(e.target.value)} className="input text-gray-400">
+          <select
+            name="table"
+            value={selectedTableId ?? ""}
+            onChange={(e) => onSelect(e.target.value)}
+            className="input"
+          >
             <option value="" disabled>
               Choose a table
             </option>
@@ -127,7 +141,12 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
             {tables.map((t) => {
               const isBooked = bookedSet.has(t.tableId);
               return (
-                <option key={t.tableId} value={t.tableId} disabled={isBooked}>
+                <option
+                  className="text-(--black)"
+                  key={t.tableId}
+                  value={t.tableId}
+                  disabled={isBooked}
+                >
                   Table {t.tableId} (max {t.maxGuests} guests)
                   {isBooked ? " – booked" : ""}
                 </option>
@@ -147,7 +166,7 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
           <select
             name="eventId"
             aria-label="Choose Night"
-            className="input text-gray-400"
+            className="input"
             value={eventId}
             onChange={(e) => {
               onSelect(""); // clear the picked table, it may be booked on the new night
@@ -156,7 +175,11 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
           >
             <option value="">Choose Night</option>
             {allEvents.map((e) => (
-              <option key={e.id} value={e.id}>
+              <option
+                className="text-(--black) font-bold"
+                key={e.id}
+                value={e.id}
+              >
                 {e.title}
               </option>
             ))}
@@ -167,13 +190,17 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
 
           {phoneErrors && <p className="text-red-400 text-sm"> {phoneErrors}</p>}
         </div>
-        <textarea name="comment" placeholder="Your Comments" className="md:col-span-2 input" />
-        <span></span>
-
-        <div className=" flex flex-row place-self-end">
+        <textarea
+          name="comment"
+          placeholder="Your Comments"
+          className="col-span-2 input"
+        />
+        {message && (
+          <p className="text-xl w-full col-span-2 text-(--pink) ">{message}</p>
+        )}
+        <div className=" place-self-end col-span-2">
           <Button text="Reserve" />
         </div>
-        {message && <p className="text-sm">{message}</p>}
       </form>
     </section>
   );
