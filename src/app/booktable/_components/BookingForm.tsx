@@ -3,7 +3,6 @@ import type { SubmitEvent } from "react";
 import Button from "@/app/components/buttons/Button";
 import { InfoForms } from "@/app/formSchema/formSchema";
 import { useState } from "react";
-import { email, success } from "zod";
 import { Reservation } from "./tables";
 import { Event } from "@/app/events/page";
 import { postBooking } from "@/app/actions/actions";
@@ -104,7 +103,7 @@ export default function BookingForm({
       setMessage(
         ok
           ? "We've received your reservation. We can't wait to party with you!"
-          : "Could not book your table.",
+          : "Could not book. You are too many for this table.",
       );
       if (ok) {
         form.reset();
@@ -124,7 +123,8 @@ export default function BookingForm({
         onSubmit={handleSubmit}
         noValidate
         id="form"
-        className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4 text-gray-400"
+        // className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4"
+        className="grid  gap-4 grid-cols-2 "
       >
         <div className="grid grid-cols-1">
           <input
@@ -154,7 +154,7 @@ export default function BookingForm({
             name="table"
             value={selectedTableId ?? ""}
             onChange={(e) => onSelect(e.target.value)}
-            className="input text-gray-400"
+            className="input"
           >
             <option value="" disabled>
               Choose a table
@@ -163,7 +163,12 @@ export default function BookingForm({
             {tables.map((t) => {
               const isBooked = bookedSet.has(t.tableId);
               return (
-                <option key={t.tableId} value={t.tableId} disabled={isBooked}>
+                <option
+                  className="text-(--black)"
+                  key={t.tableId}
+                  value={t.tableId}
+                  disabled={isBooked}
+                >
                   Table {t.tableId} (max {t.maxGuests} guests)
                   {isBooked ? " – booked" : ""}
                 </option>
@@ -192,7 +197,7 @@ export default function BookingForm({
           <select
             name="eventId"
             aria-label="Choose Night"
-            className="input text-gray-400"
+            className="input"
             value={eventId}
             onChange={(e) => {
               onSelect(""); // clear the picked table, it may be booked on the new night
@@ -201,7 +206,11 @@ export default function BookingForm({
           >
             <option value="">Choose Night</option>
             {allEvents.map((e) => (
-              <option key={e.id} value={e.id}>
+              <option
+                className="text-(--black) font-bold"
+                key={e.id}
+                value={e.id}
+              >
                 {e.title}
               </option>
             ))}
@@ -223,14 +232,14 @@ export default function BookingForm({
         <textarea
           name="comment"
           placeholder="Your Comments"
-          className="md:col-span-2 input"
+          className="col-span-2 input"
         />
-        <span></span>
-
-        <div className=" flex flex-row place-self-end">
+        {message && (
+          <p className="text-xl w-full col-span-2 text-(--pink) ">{message}</p>
+        )}
+        <div className=" place-self-end col-span-2">
           <Button text="Reserve" />
         </div>
-        {message && <p className="text-sm">{message}</p>}
       </form>
     </section>
   );
