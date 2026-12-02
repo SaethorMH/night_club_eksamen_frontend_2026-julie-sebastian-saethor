@@ -6,7 +6,7 @@ import { ReactNode } from "react";
 import { LiaGlassCheersSolid } from "react-icons/lia";
 import SectionTitle from "../global/SectionTitle";
 
-  /* AI hjalp med opsætningen af Cornershape i react og hvordan den kunne bruges */
+  /* AI hjalp med forslag til hvordan CornerShape kunne sættes op og hvordan det skulle bruges */
 const CornerShapeLeftTop = {
   backgroundColor: "var(--pink)",
   borderTopLeftRadius: "5rem",
@@ -35,13 +35,14 @@ function Hover({
   icons: string[];
   intro: string;
   reactIcons: ReactNode[];
-  /* AI hjalp med foreslag til at bruge REACTnode til reactikonerne */
+  /* AI hjalp med foreslag til at bruge REACTnode til reactikonerne og hvordan det skulle omsættes til typescript */
 }) {
   return (
-    <motion.div initial="initial" whileHover="hovering" className="relative cursor-pointer ">
+   
+    <motion.article initial="initial" whileHover="hovering" className="relative cursor-pointer ">
       <Image src={src} width={459} height={573} alt={alt} />
 
-      <motion.div
+      <motion.section
         variants={{
           initial: { opacity: 0, y: 30 },
           hovering: { opacity: 1, y: 0 },
@@ -58,6 +59,7 @@ function Hover({
         >
           <div style={CornerShapeLeftTop} className=" size-20 rotate-180 "></div>
         </motion.div>
+
         <motion.div
           className="absolute bottom-0 right-0"
           variants={{
@@ -68,6 +70,7 @@ function Hover({
         >
           <div style={CornerShapeRightBottom} className=" size-20  rotate-180 "></div>
         </motion.div>
+        
         <motion.div
           variants={{
             initial: { opacity: 0, scale: 0 },
@@ -79,6 +82,7 @@ function Hover({
             <Image key={icon} src={icon} width={70} height={70} alt="icon" className=" mx-auto mt-5 border-2 border-border-header p-5 " />
           ))}
         </motion.div>
+
         <motion.div
           variants={{
             initial: { opacity: 0, scale: 0 },
@@ -90,6 +94,7 @@ function Hover({
             <div key={react}>{icon}</div>
           ))}
         </motion.div>
+
         <motion.div
           variants={{
             initial: { opacity: 0 },
@@ -99,6 +104,7 @@ function Hover({
         >
           <h2 className="max-inline-sm text-center  mt-5">{intro}</h2>
         </motion.div>
+
         <motion.div
           variants={{
             initial: { x: 50, opacity: 0 },
@@ -108,8 +114,8 @@ function Hover({
         >
           <p className="max-inline-lg text-center leading-9 mt-5">{text}</p>
         </motion.div>
-      </motion.div>
-    </motion.div>
+      </motion.section>
+    </motion.article>
   );
 }
 export default function Section1() {
