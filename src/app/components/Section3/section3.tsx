@@ -1,4 +1,4 @@
-import { API_URL } from "@/config";
+import { getGallery } from "@/app/actions/actions";
 import Image from "next/image";
 import SectionTitle from "../global/SectionTitle";
 import * as motion from "motion/react-client";
@@ -18,11 +18,7 @@ export interface Gallery {
   description: string;
 }
 
-async function getGallery() {
-  const response = await fetch(API_URL + "gallery");
-  const data = await response.json();
-  return data;
-}
+
 /* Lavet med AI */
 const spans = [
   "col-span-3",
@@ -66,7 +62,7 @@ export default async function Section3() {
                 transition={{ duration: 0.8, delay: 0.5 }}
                 className="absolute inset-0"
               >
-                <Image src={API_URL + g.asset.url} alt={g.asset.alt} fill className="object-cover" />
+                <Image src={g.asset.url} alt={g.asset.alt} fill className="object-cover" />
               </motion.div>
               <motion.div
                 variants={{
