@@ -43,8 +43,13 @@ const SecondaryButton = ({ text, href }: Props) => {
 
   return (
     <Link href={href}>
-      <button ref={btnRef} className="group relative  px-2 py-2 w-40  text-white overflow-hidden max-w-xs bg-transparent border [border-image:linear-gradient(240deg,white,transparent_10%)_1] shadow-[0px_0px_5px_lavender]">
-        <span className="pointer-events-none relative z-10 uppercase ">{text}</span>
+      <button
+        ref={btnRef}
+        className="group hover:cursor-pointer relative  px-2 py-2 w-40  text-white overflow-hidden max-w-xs bg-transparent border [border-image:linear-gradient(240deg,white,transparent_10%)_1] shadow-[0px_0px_5px_lavender]"
+      >
+        <span className="pointer-events-none relative z-10 uppercase ">
+          {text}
+        </span>
         <span
           ref={spanRef}
           className="pointer-events-none absolute left-1/2 top-1/2 h-50
