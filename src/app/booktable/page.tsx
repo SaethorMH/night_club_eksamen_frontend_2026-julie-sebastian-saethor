@@ -10,7 +10,9 @@ type Props = {
 };
 export default async function Page({ searchParams }: Props) {
   const { eventId } = await searchParams;
-  const reservations = await getReservationsByEventId(Number(eventId));
+  const reservations = eventId
+    ? await getReservationsByEventId(Number(eventId))
+    : [];
   const bookedTableIds = reservations.map((r: Reservation) => r.table);
   const allEvents = await getAllEvents();
   console.log(bookedTableIds);
@@ -19,7 +21,11 @@ export default async function Page({ searchParams }: Props) {
   return (
     <section className="grid grid-cols-subgrid col-span-full">
       <TitleCard title="Book table" />
-      <BookingSection bookedTableIds={bookedTableIds} allEvents={allEvents}/>
+      <BookingSection
+        bookedTableIds={bookedTableIds}
+        allEvents={allEvents}
+        eventId={eventId ?? ""}
+      />
     </section>
   );
 }

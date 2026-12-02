@@ -2,6 +2,7 @@
 import * as z from "zod";
 import { InfoForms } from "../formSchema/formSchema";
 import { revalidatePath } from "next/cache";
+import { Reservation } from "../booktable/_components/tables";
 export async function Forms(formData: FormData) {
   const name = formData.get("name");
   const email = formData.get("email");
@@ -90,7 +91,12 @@ export async function postNewsletters(email: string) {
   });
   return response.ok;
 }
-export async function postComment(comment: { name: string; eventId: number; content: string; date: string }) {
+export async function postComment(comment: {
+  name: string;
+  eventId: number;
+  content: string;
+  date: string;
+}) {
   const response = await fetch(API_URL + "comments", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -101,12 +107,17 @@ export async function postComment(comment: { name: string; eventId: number; cont
       date: comment.date,
     }),
   });
-  if(response.ok){
-    revalidatePath("/events/[slug]","page")
+  if (response.ok) {
+    revalidatePath("/events/[slug]", "page");
   }
   return response.ok;
 }
-export async function postContact(contact: { name: string; content: string; email: string; date: string }) {
+export async function postContact(contact: {
+  name: string;
+  content: string;
+  email: string;
+  date: string;
+}) {
   const response = await fetch(API_URL + "contact_messages", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -134,5 +145,9 @@ export async function postBooking(Reservation: Reservation) {
       phone: Reservation.phone,
     }),
   });
+  if (response.ok) {
+    revalidatePath("/booktable");
+  }
+
   return response.ok;
 }
