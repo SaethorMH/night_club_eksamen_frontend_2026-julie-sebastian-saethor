@@ -11,7 +11,7 @@ const HeroContent = () => {
   return (
     <article className=" grid grid-cols-subgrid col-[full] row-1 self-center z-10">
       {/* <section className="absolute z-10 top-[45%] @3xl:top-[35%] @3xl:inset-0 @3xl:mx-auto @3xl:w-fit"> */}
-      <section className="col-[full] w-full row-1 content-center">
+      <section className="@container col-[full] w-full row-1 content-center">
         <MotionImage
           src="/assets/icons/Logo.svg"
           width={770}
@@ -28,7 +28,7 @@ const HeroContent = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 1, ease: "easeIn", delay: 1.5 }}
         >
-          <h2 className="text-center tracking-normal mt-2 @3xl:tracking-[1.9rem]">
+          <h2 className="text-center tracking-normal mt-2 @3xl:tracking-[1.6rem]">
             HAVE A GOOD TIME
           </h2>
           <Image
