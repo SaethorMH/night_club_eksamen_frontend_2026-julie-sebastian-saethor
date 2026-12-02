@@ -2,6 +2,7 @@
 import * as z from "zod";
 import { InfoForms } from "../formSchema/formSchema";
 import { revalidatePath } from "next/cache";
+import { Reservation } from "../booktable/_components/tables";
 export async function Forms(formData: FormData) {
   const name = formData.get("name");
   const email = formData.get("email");
