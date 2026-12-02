@@ -93,9 +93,9 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
   };
 
   return (
-    <div className="relative isolate  bg-black py-6 text-white">
+    <div className="relative isolate  bg-black py-6 text-white max-w-[80%] m-auto pb-30">
       <div className="flex items-start gap-8">
-        <div className="relative h-[220px] w-[220px] shrink-0">
+        <div className="relative h-55 w-55 shrink-0 hidden md:block">
           <Image
             src={track.cover}
             alt={track.title}
@@ -106,13 +106,13 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
         </div>
 
         <div className="flex-1 pr-6 pt-8">
-          <h2 className="mb-6 text-base font-normal uppercase tracking-wide">
+          <h2 className="mb-6 text-base font-normal uppercase tracking-wide place-self-center md:place-self-start">
             {track.title}
           </h2>
 
           <input
             type="range"
-            className="w-full cursor-pointer accent-[#ff2d78]"
+            className="w-full cursor-pointer bg-(--pink) appearance-none rounded-full h-0.5 accent-(--white)"
             min={0}
             max={duration || 0}
             step={0.1}
@@ -121,12 +121,12 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
             aria-label="Seek"
           />
 
-          <div className="mt-4 flex items-center justify-between gap-4">
-            <span className="min-w-[110px] text-[0.8rem]">
+          <div className="mt-4 flex items-center justify-between gap-4 flex-col md:flex-row">
+            <span className="min-w-28 text-[0.8rem]">
               {formatTime(time)} / {formatTime(duration)}
             </span>
 
-            <div className="flex items-center gap-4">
+            <div className=" flex items-center gap-4">
               <button
                 onClick={prev}
                 aria-label="Previous"
@@ -140,9 +140,9 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
                 className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border-2 border-white text-white"
               >
                 {isPlaying ? (
-                  <Pause className="h-[22px] w-[22px]" />
+                  <Pause className="h-5.5 w-5.5" />
                 ) : (
-                  <Play className="h-[22px] w-[22px]" />
+                  <Play className="h-5.5 w-5.5" />
                 )}
               </button>
               <button
@@ -157,7 +157,7 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
                 aria-label="Shuffle"
                 aria-pressed={shuffle}
                 className={`grid cursor-pointer place-items-center ${
-                  shuffle ? "text-[#ff2d78]" : "text-white"
+                  shuffle ? "text-(--pink)" : "text-white"
                 }`}
               >
                 <Shuffle className="h-5 w-5" />
@@ -168,7 +168,7 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
               <Volume2 className="h-5 w-5 shrink-0" />
               <input
                 type="range"
-                className="w-full cursor-pointer accent-[#ff2d78]"
+                className="w-full cursor-pointer bg-(--pink) appearance-none rounded-full h-0.5 accent-(--white)"
                 min={0}
                 max={1}
                 step={0.01}
@@ -192,13 +192,13 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
 
         <div
           ref={stripRef}
-          className="flex flex-1 snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex flex-1 snap-x snap-mandatory overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
         >
           {tracks.map((t, i) => (
             <button
               key={t.id}
               onClick={() => selectTrack(i)}
-              className="relative aspect-[1/0.92] flex-[0_0_20%] cursor-pointer snap-start overflow-hidden"
+              className="relative aspect-[1/0.8]  md:flex-[0_0_20%] flex-[0_0_100%] cursor-pointer snap-start overflow-hidden"
             >
               <Image
                 src={t.cover}
@@ -209,13 +209,13 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
               />
               {i === index && (
                 <>
-                  <span className="absolute left-0 top-0 h-10 w-10 bg-[#ff2d78] [clip-path:polygon(0_0,100%_0,0_100%)]" />
-                  <span className="absolute bottom-0 right-0 h-10 w-10 bg-[#ff2d78] [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
-                  <span className="absolute inset-0 m-auto grid h-10 w-10 place-items-center rounded-full border-2 border-[#ff2d78] text-[#ff2d78]">
+                  <span className="absolute left-0 top-0 h-10 w-10 bg-(--pink) [clip-path:polygon(0_0,100%_0,0_100%)]" />
+                  <span className="absolute bottom-0 right-0 h-10 w-10 bg-(--pink) [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
+                  <span className="absolute inset-0 m-auto grid h-10 w-10 place-items-center rounded-full border-2 border-(--pink) text-(--pink)">
                     {isPlaying ? (
-                      <Pause className="h-[18px] w-[18px]" />
+                      <Pause className="h-4.5 w-4.5" />
                     ) : (
-                      <Play className="h-[18px] w-[18px]" />
+                      <Play className="h-4.5 w-4.5" />
                     )}
                   </span>
                   <span className="absolute inset-x-0 bottom-0 bg-black/85 p-2 text-xs uppercase">
