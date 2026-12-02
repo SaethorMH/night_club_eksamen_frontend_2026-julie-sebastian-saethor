@@ -1,5 +1,4 @@
 "use client";
-import { API_URL } from "@/config";
 import { Gallery } from "./section3";
 import Image from "next/image";
 import { FaX } from "react-icons/fa6";
@@ -71,7 +70,7 @@ export default function Modalbox({ g, image }: Props) {
             className="size-10 rotate-180 absolute"
           ></div>
           <Image
-            src={API_URL + currentImage.asset.url}
+            src={ currentImage.asset.url}
             width={currentImage.asset.width}
             height={currentImage.asset.height}
             alt={currentImage.asset.alt}
