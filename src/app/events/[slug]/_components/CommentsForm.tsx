@@ -2,9 +2,8 @@
 import { useState, type SubmitEvent } from "react";
 import Button from "@/app/components/buttons/Button";
 import { postComment } from "@/app/actions/actions";
-import { InfoForms } from "@/app/formSchema/formSchema";
-import { CommentForms } from "@/app/formSchema/formSchema";
-
+// import { InfoForms } from "@/app/formSchema/valibotSchema"; 
+import { CommentForms } from "@/app/formSchema/zodSchema";
 
 // const formData = new FormData(Comment.currentTarget);
 // const result = InfoForms.safeParse({
@@ -49,47 +48,33 @@ export interface comment {
 }
 type Props = {
   id: number;
-
 };
 
-export default function CommentsForm({ id}: Props) {
+export default function CommentsForm({ id }: Props) {
   const [nameErrors, setNameErrors] = useState<string[]>([]);
- const [emailErrors, setEmailErrors] = useState<string[]>([]);
- const [CommentErrors, setCommentErrors] = useState<string[]>([]);
- const [Message, setMessage] = useState<string>("");
+  const [emailErrors, setEmailErrors] = useState<string[]>([]);
+  const [CommentErrors, setCommentErrors] = useState<string[]>([]);
+  const [Message, setMessage] = useState<string>("");
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
 
-const formData = new FormData(event.currentTarget);
-const result = CommentForms.safeParse({
-  name: formData.get("name"),
-  email: formData.get("email"),
-  comment: formData.get("content"),
-});
- if(!result.success) {
-  setNameErrors(
-    result.error.issues
-  .filter((issue) =>issue.path[0] ==="name")
-  .map((issue) => issue.message)
-   
-  )
- setEmailErrors(
-  result.error.issues
-  .filter((issue) => issue.path[0] ==="email")
-  .map((issue) => issue.message)
- )
-setCommentErrors(
-  result.error.issues
-  .filter((issue) => issue.path[0] ==="comment")
-  .map((issue) => issue.message)
-)
- return;
-}  
-     setNameErrors([]);
-     setEmailErrors([]);
-     setCommentErrors([]);
-    
+    const formData = new FormData(event.currentTarget);
+    const result = CommentForms.safeParse({
+      name: formData.get("name"),
+      email: formData.get("email"),
+      comment: formData.get("content"),
+    });
+    if (!result.success) {
+      setNameErrors(result.error.issues.filter((issue) => issue.path[0] === "name").map((issue) => issue.message));
+      setEmailErrors(result.error.issues.filter((issue) => issue.path[0] === "email").map((issue) => issue.message));
+      setCommentErrors(result.error.issues.filter((issue) => issue.path[0] === "comment").map((issue) => issue.message));
+      return;
+    }
+    setNameErrors([]);
+    setEmailErrors([]);
+    setCommentErrors([]);
+
     console.log("Comment data", Object.fromEntries(formData.entries()));
 
     const newComment: comment = {
@@ -98,18 +83,15 @@ setCommentErrors(
       content: formData.get("content") as string,
       date: Date(),
     };
-    
 
-    postComment(newComment).then((ok) =>{
-  if (ok) {
-    form.reset();
-     setMessage("Your comment was added!");
-  } else{
-    setMessage("Comment couldn't be added")
-  }
-  });
-
- 
+    postComment(newComment).then((ok) => {
+      if (ok) {
+        form.reset();
+        setMessage("Your comment was added!");
+      } else {
+        setMessage("Comment couldn't be added");
+      }
+    });
   }
 
   return (
@@ -126,12 +108,9 @@ setCommentErrors(
           </div>
           <textarea name="content" placeholder="Your Comments" className="h-50 col-span-2 input text-white" aria-label="Your Comments" />
         </section>
-      
-          {CommentErrors && <p className="text-red-400 text-sm">{CommentErrors}</p>}
-        
-        
-        
-        
+
+        {CommentErrors && <p className="text-red-400 text-sm">{CommentErrors}</p>}
+
         <div className="mt-4 flex justify-end">
           {Message && <p className="text-xl flex-1 text-center text-(--pink) ">{Message}</p>}
           {/* <button

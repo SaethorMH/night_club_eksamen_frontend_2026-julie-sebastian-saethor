@@ -1,6 +1,6 @@
 "use client";
 import type { SubmitEvent } from "react";
-import { NewsletterForms } from "@/app/formSchema/formSchema";
+import { NewsletterForms } from "@/app/formSchema/zodSchema";
 import { email } from "zod";
 import { useState } from "react";
 import Button from "@/app/components/buttons/Button";
@@ -20,9 +20,7 @@ export default function NewsLetter() {
     });
 
     if (!result.success) {
-      const emailErrors = result.error.issues
-        .filter((issue) => issue.path[0] === "email")
-        .map((issue) => issue.message);
+      const emailErrors = result.error.issues.filter((issue) => issue.path[0] === "email").map((issue) => issue.message);
 
       setEmailErrors(emailErrors);
       // console.log("Error:", result.error.issues[0]?.message);
@@ -42,11 +40,7 @@ export default function NewsLetter() {
     // console.log("Email", Object.fromEntries(newsletterForms.entries()));
 
     const ok = await postNewsletters(result.data.email);
-    setMessage(
-      ok
-        ? "You're subscribed!"
-        : "Could not subscribe (maybe already signed up).",
-    );
+    setMessage(ok ? "You're subscribed!" : "Could not subscribe (maybe already signed up).");
     if (ok) form.reset();
   }
 

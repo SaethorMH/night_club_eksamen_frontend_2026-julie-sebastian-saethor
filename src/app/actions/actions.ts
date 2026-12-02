@@ -1,8 +1,12 @@
 "use server";
-import * as z from "zod";
-import { InfoForms } from "../formSchema/formSchema";
+import { z } from "zod";
+import * as v from "valibot";
+import { InfoForms } from "../formSchema/valibotSchema";
 import { revalidatePath } from "next/cache";
 import { Reservation } from "../booktable/_components/tables";
+import { ContactForms } from "../formSchema/zodSchema";
+import { NewsletterForms } from "../formSchema/zodSchema";
+import { CommentForms } from "../formSchema/zodSchema";
 export async function Forms(formData: FormData) {
   const name = formData.get("name");
   const email = formData.get("email");
@@ -11,7 +15,7 @@ export async function Forms(formData: FormData) {
   const date = formData.get("date");
   const phone = formData.get("phone");
 
-  const validatedFields = InfoForms.safeParse({
+  const validatedFields = v.safeParse(InfoForms, {
     name,
     email,
     table,
@@ -24,11 +28,11 @@ export async function Forms(formData: FormData) {
     return {
       success: false,
       message: "Check information is entered correctly",
-      fieldErrors: z.flattenError(validatedFields.error).fieldErrors,
+     fieldErrors: v.flatten<typeof InfoForms>(validatedFields.issues).nested ?? {},
     };
   }
 
-  console.log("Booking approved", validatedFields.data);
+  console.log("Booking approved", validatedFields.output);
 
   return {
     success: true,
@@ -97,12 +101,7 @@ export async function postNewsletters(email: string) {
   });
   return response.ok;
 }
-export async function postComment(comment: {
-  name: string;
-  eventId: number;
-  content: string;
-  date: string;
-}) {
+export async function postComment(comment: { name: string; eventId: number; content: string; date: string }) {
   const response = await fetch(API_URL + "comments", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -118,12 +117,7 @@ export async function postComment(comment: {
   }
   return response.ok;
 }
-export async function postContact(contact: {
-  name: string;
-  content: string;
-  email: string;
-  date: string;
-}) {
+export async function postContact(contact: { name: string; content: string; email: string; date: string }) {
   const response = await fetch(API_URL + "contact_messages", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
