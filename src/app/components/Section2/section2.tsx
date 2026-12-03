@@ -67,7 +67,7 @@ export default async function Section2() {
                   <motion.div
                     initial="initial"
                     whileHover="hovering"
-                    className="relative"
+                    className="relative overflow-hidden"
                   >
                     <Image
                       height={e.asset.height}

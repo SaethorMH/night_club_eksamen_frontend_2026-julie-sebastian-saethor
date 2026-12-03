@@ -10,13 +10,17 @@
   --font: var(--font-ubuntu);
 }
 
-@layer components {
-  header {
+@utility cornerShape {
+  @supports (corner-shape: bevel) {
     border-radius: 50px 0;
     corner-top-left-shape: bevel;
     corner-bottom-right-shape: bevel;
+    border-color: var(--pink);
+    transistion: all 1s linear;
   }
+}
 
+@layer components {
   * {
     color: var(--white);
   }
