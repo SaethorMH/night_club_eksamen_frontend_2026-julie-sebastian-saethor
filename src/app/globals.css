@@ -68,6 +68,8 @@
   .input {
     @apply outline-(--white) bg-(--black) outline text-sm p-3 focus:font-semibold focus:outline-(--pink) focus:text-(--black) focus:outline-3 focus:bg-(--gray) text-gray-50;
   }
+
+  /*Genereret Af AI*/
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
@@ -90,8 +92,6 @@
   --color-footer-bg: oklch(0 0 0);
 }
 
-
-
 body {
   background: var(--background);
   color: var(--foreground);
@@ -108,8 +108,6 @@ body {
   }
 }
 
-
-
 .embla {
   --slide-spacing: 1.25rem;
   margin: 1.25rem 0;
@@ -125,7 +123,6 @@ body {
   margin-left: calc(var(--slide-spacing) * -1);
 }
 
-
 .embla__slide {
   flex: 0 0 100%;
   min-width: 0;
@@ -138,7 +135,6 @@ body {
   }
 }
 
-
 .embla__controls {
   display: flex;
   justify-content: center;
@@ -148,7 +144,7 @@ body {
 }
 
 .embla__buttons {
-  display: contents; 
+  display: contents;
 }
 
 .embla__button--prev {
@@ -184,7 +180,6 @@ body {
   align-items: center;
   gap: 0.5rem;
 }
-
 
 .embla__dot {
   width: 1rem;
