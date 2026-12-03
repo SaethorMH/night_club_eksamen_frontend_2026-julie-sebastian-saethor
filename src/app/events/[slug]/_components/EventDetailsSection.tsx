@@ -26,13 +26,7 @@ const EventDetailsSection = ({ event }: Props) => {
 
   return (
     <section className="grid grid-cols-subgrid col-[full]">
-      <Image
-        src={event.heroAsset.url}
-        alt={event.heroAsset.alt}
-        width={event.heroAsset.width}
-        height={event.heroAsset.height}
-        className="w-full col-[full]"
-      />
+      <Image src={event.heroAsset.url} alt={event.heroAsset.alt} width={event.heroAsset.width} height={event.heroAsset.height} className="w-full col-[full]" />
       {/* <Link
         href={`/booktable?eventId=${event.id}`}
         className="uppercase block sticky top-45 ml-auto backdrop-blur-xs mt-8  bg-[rbga(0,0,0,0.5)] col-[content] border-t-2 border-b-2 border-(--white) border-solid p-5"
@@ -50,18 +44,8 @@ const EventDetailsSection = ({ event }: Props) => {
             <p key={l}>{l}</p>
           ))}
         </div>
-        <div className=" mr-auto gap-2 text-nowrap   grid col-[content-start] grid-cols-[auto_1fr_auto] place-items-center">
-          <p className="text-(--pink) ">
-            {month +
-              " " +
-              date +
-              " " +
-              year +
-              " · " +
-              time +
-              ":" +
-              (minutes !== undefined ? minutes : "00")}
-          </p>
+        <div className=" mr-auto gap-2 text-nowrap   grid col-[content-start] grid-cols-[auto_1fr_auto] place-items-start">
+          <p className="text-(--pink) ">{month + " " + date + " " + year + " · " + time + ":" + (minutes !== undefined ? minutes : "00")}</p>
           <p>|</p>
           <p>{event.price}</p>
           <div className="flex gap-2">
@@ -76,9 +60,7 @@ const EventDetailsSection = ({ event }: Props) => {
           </div>
         </div>
         <p className="mb-8 col-[content]">{event.description}</p>
-        <p className="whitespace-pre-line text-[16px]/4 col-[content]">
-          {event.content}
-        </p>
+        <p className="whitespace-pre-line text-[16px]/4 col-[content]">{event.content}</p>
         <div className="col-[content]">
           <h3 className="uppercase">Schedule:</h3>
           {event.schedule.map((s) => (
