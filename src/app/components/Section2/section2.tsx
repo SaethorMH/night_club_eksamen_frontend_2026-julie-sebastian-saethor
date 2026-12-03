@@ -12,7 +12,7 @@ async function getEvents() {
   const data = await response.json();
   return data;
 }
-  /* AI hjalp med forslag til hvordan CornerShape kunne sættes op og hvordan det skulle bruges */
+/* AI hjalp med forslag til hvordan CornerShape kunne sættes op og hvordan det skulle bruges */
 const CornerShapeLeftTop = {
   backgroundColor: "var(--pink)",
   borderTopLeftRadius: "5rem",
@@ -68,7 +68,7 @@ export default async function Section2() {
                   <motion.div
                     initial="initial"
                     whileHover="hovering"
-                    className="relative"
+                    className="relative overflow-hidden"
                   >
                     <Image
                       height={e.asset.height}
