@@ -1,3 +1,16 @@
+Run 
+```
+npm install
+```
+Before starting,
+and you need to create a .env file that has: 
+```
+NEXT_PUBLIC_API_URL=https://night-club-api-2026-main-julie-sebastian.onrender.com/
+```
+For the API calls to work.
+
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
