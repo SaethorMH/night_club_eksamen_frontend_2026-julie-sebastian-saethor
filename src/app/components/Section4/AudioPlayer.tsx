@@ -1,5 +1,5 @@
 "use client";
-
+  /*Lavet af AI*/
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {

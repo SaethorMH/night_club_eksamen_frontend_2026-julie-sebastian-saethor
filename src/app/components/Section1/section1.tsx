@@ -6,6 +6,21 @@ import { ReactNode } from "react";
 import { LiaGlassCheersSolid } from "react-icons/lia";
 import SectionTitle from "../global/SectionTitle";
 
+    /* AI foreslog hvordan man brugte corner-shape */
+const CornerShapeLeftTop = {
+  backgroundColor: "var(--pink)",
+  borderTopLeftRadius: "5rem",
+  cornerTopLeftShape: "bevel",
+};
+
+const CornerShapeRightBottom = {
+  backgroundColor: "var(--pink)",
+  borderBottomRightRadius: "5rem",
+  cornerBottomRightShape: "bevel",
+};
+
+
+/* AI hjalp med at foreslå strukturen i koden og hvordan man brugte variants */
 function Hover({
   text,
   alt,
@@ -20,7 +35,7 @@ function Hover({
   icons: string[];
   intro: string;
   reactIcons: ReactNode[];
-  /* AI hjalp med foreslag til at bruge REACTnode til reactikonerne og hvordan det skulle omsættes til typescript */
+  
 }) {
   return (
     <div className="bg-(--pink)">
@@ -111,6 +126,7 @@ function Hover({
     </div>
   );
 }
+ /* AI hjalp med at vise hvordan jeg kunne henvise til funktionen og få det indelt de forskellige tekster og billeder */
 export default function Section1() {
   return (
     <section className="bg-[url('/assets/background_images/pattern_bg.jpg')] bg-fixed grid grid-cols-subgrid py-20">

@@ -34,7 +34,7 @@ const SpotlightButton = () => {
       button.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
-  //border lavet med hjælp af AI
+ 
 
   return (
     <button

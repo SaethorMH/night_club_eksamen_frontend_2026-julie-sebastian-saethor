@@ -1,8 +1,6 @@
 import { getTestimonials } from "@/app/actions/actions";
 import SectionTitle from "../global/SectionTitle";
-
 import TestimonialCard from "./TestimonialCard";
-
 import { Asset } from "@/app/events/page";
 import CarouselDots from "./CarouselDots";
 

@@ -66,7 +66,7 @@
     line-height: 2rem;
   }
   .input {
-    @apply outline-(--white) outline text-sm p-3 focus:font-semibold focus:outline-(--pink) focus:text-(--black) focus:outline-3 focus:bg-(--gray) text-gray-50;
+    @apply outline-(--white) bg-(--black) outline text-sm p-3 focus:font-semibold focus:outline-(--pink) focus:text-(--black) focus:outline-3 focus:bg-(--gray) text-gray-50;
   }
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
@@ -90,12 +90,7 @@
   --color-footer-bg: oklch(0 0 0);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
+
 
 body {
   background: var(--background);
@@ -113,14 +108,7 @@ body {
   }
 }
 
-/* 
-  button {
-    @apply border-y uppercase px-8 py-3 text-sm text-gray-400;
-  } */
 
-/********************************/
-/**********Carousel**************/
-/********************************/
 
 .embla {
   --slide-spacing: 1.25rem;
@@ -137,21 +125,20 @@ body {
   margin-left: calc(var(--slide-spacing) * -1);
 }
 
-/* mobile: 1 per view */
+
 .embla__slide {
   flex: 0 0 100%;
   min-width: 0;
   padding-left: var(--slide-spacing);
 }
 
-/* desktop: 2 per view */
 @media (min-width: 768px) {
   .embla__slide {
     flex-basis: 50%;
   }
 }
 
-/* arrows + dots centered directly under the pictures */
+
 .embla__controls {
   display: flex;
   justify-content: center;
@@ -161,7 +148,7 @@ body {
 }
 
 .embla__buttons {
-  display: contents; /* lets prev/next be ordered around the dots */
+  display: contents; 
 }
 
 .embla__button--prev {
@@ -198,7 +185,7 @@ body {
   gap: 0.5rem;
 }
 
-/* square dots */
+
 .embla__dot {
   width: 1rem;
   height: 1rem;

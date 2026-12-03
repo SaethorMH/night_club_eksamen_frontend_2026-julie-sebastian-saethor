@@ -39,7 +39,7 @@ const SecondaryButton = ({ text, href }: Props) => {
       button.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
-  //border lavet med hjælp af AI
+  
 
   return (
     <Link href={href}>
@@ -61,4 +61,4 @@ const SecondaryButton = ({ text, href }: Props) => {
 };
 
 export default SecondaryButton;
-//*border på View Events er lavet med hjælp fra AI*//
+

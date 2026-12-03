@@ -1,7 +1,7 @@
 "use client";
 import type { SubmitEvent } from "react";
 import { ContactForms } from "@/app/formSchema/zodSchema";
-import { email } from "zod";
+
 import { useState } from "react";
 import Button from "@/app/components/buttons/Button";
 import { postContact } from "@/app/actions/actions";
@@ -16,10 +16,11 @@ export interface contact {
 export default function ContactForm() {
   const [nameErrors, setNameErrors] = useState<string[]>([]);
   const [emailErrors, setEmailErrors] = useState<string[]>([]);
+  const [message, setMessage] = useState("");
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-
+    const form = event.currentTarget;
     const formData = new FormData(event.currentTarget);
     const result = ContactForms.safeParse({
       name: formData.get("name"),
@@ -55,11 +56,23 @@ export default function ContactForm() {
       date: Date(),
     };
 
-    postContact(newContact);
+    try {
+      const ok = await postContact(newContact);
+      console.log("postContact returned:", ok);
+      setMessage(
+        ok ? "Thank you for the message!" : "The message could not be sent",
+      );
+      if (ok) {
+        form.reset();
+      }
+    } catch (err) {
+      console.error("postBooking threw:", err);
+      setMessage("Something went wrong.");
+    }
   }
 
   return (
-    <section className=" bg-black bg-cover bg-center mx-auto w-full max-w-5xl px-6 py-10">
+    <section className=" col-[content] mx-auto w-full max-w-5xl px-6 py-10">
       <form
         onSubmit={handleSubmit}
         noValidate
@@ -101,8 +114,11 @@ export default function ContactForm() {
           placeholder="Your Comments"
           className=" h-30 md:col-span-2 input"
         />
-
+        {message && (
+          <p className="text-xl w-full col-span-2 text-(--pink) ">{message}</p>
+        )}
         <div className="mt-4 flex justify-end">
+         
           <Button text="Send" />
         </div>
       </form>

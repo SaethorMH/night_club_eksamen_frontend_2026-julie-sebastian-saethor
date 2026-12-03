@@ -2,7 +2,6 @@ import { API_URL } from "@/config";
 import Image from "next/image";
 import { Event } from "@/app/events/page";
 import SectionTitle from "../global/SectionTitle";
-import BookTableButton from "../buttons/BookTableButton";
 import * as motion from "motion/react-client";
 import Link from "next/link";
 import EmblaCarousel from "./EmblaCarousel";
@@ -12,7 +11,7 @@ async function getEvents() {
   const data = await response.json();
   return data;
 }
-/* AI hjalp med forslag til hvordan CornerShape kunne sættes op og hvordan det skulle bruges */
+
 const CornerShapeLeftTop = {
   backgroundColor: "var(--pink)",
   borderTopLeftRadius: "5rem",

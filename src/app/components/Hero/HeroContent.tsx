@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
 import BookTableButton from "../buttons/BookTableButton";

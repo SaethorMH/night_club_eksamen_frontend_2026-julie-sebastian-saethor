@@ -39,7 +39,7 @@ const CarouselDots = ({ ids }: Props) => {
   };
 
   return (
-    <nav aria-label="Testimonials" className="mt-4 flex justify-center gap-2">
+    <nav aria-label="Testimonials" className="mt-4 flex justify-center gap-2 ">
       {ids.map((id, i) => (
         <button
           key={id}

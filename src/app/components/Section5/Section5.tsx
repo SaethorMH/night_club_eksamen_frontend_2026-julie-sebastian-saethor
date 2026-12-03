@@ -3,7 +3,9 @@ import { useState } from "react";
 import SectionTitle from "../global/SectionTitle";
 import { MdOutlineArrowLeft } from "react-icons/md";
 import { MdOutlineArrowRight } from "react-icons/md";
- const CornerShapeLeftTop = {
+ 
+ /* AI foreslog hvordan man brugte corner-shape */
+const CornerShapeLeftTop = {
    backgroundColor: "var(--pink)",
    borderTopLeftRadius: "5rem",
    cornerTopLeftShape: "bevel",

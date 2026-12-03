@@ -1,7 +1,6 @@
 "use client";
 import type { SubmitEvent } from "react";
 import { NewsletterForms } from "@/app/formSchema/zodSchema";
-import { email } from "zod";
 import { useState } from "react";
 import Button from "@/app/components/buttons/Button";
 import { postNewsletters } from "@/app/actions/actions";
