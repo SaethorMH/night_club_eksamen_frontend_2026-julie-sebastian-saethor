@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: Props) {
   await new Promise((r) => setTimeout(r, 1000));
 
   return (
-    <section className="grid grid-cols-subgrid col-span-full">
+    <section className="grid grid-cols-subgrid col-span-full bg-[url(/assets/background_images/pattern_bg.jpg)]  bg-center">
       <TitleCard title="Book table" />
       <BookingSection
         bookedTableIds={bookedTableIds}
