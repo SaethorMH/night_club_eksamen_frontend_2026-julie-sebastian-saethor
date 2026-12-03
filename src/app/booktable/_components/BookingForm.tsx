@@ -34,7 +34,7 @@ export default function BookingForm({
 
   const [message, setMessage] = useState("");
 
-  const bookedSet = new Set(bookedTableIds); // optional: O(1) lookups
+  const bookedSet = new Set(bookedTableIds);
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,8 +87,8 @@ export default function BookingForm({
     setDateErrors([]);
     setPhoneErrors([]);
     setEventIdErrors([]);
-    
-//Brug af AI for at ændre zod til valibot syntakst 
+
+    //Brug af AI for at ændre zod til valibot syntakst
     const newBooking: Reservation = {
       name: result.output.name,
       email: result.output.email,
@@ -125,7 +125,6 @@ export default function BookingForm({
         onSubmit={handleSubmit}
         noValidate
         id="form"
-        // className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4"
         className="grid  gap-4 grid-cols-2 "
       >
         <div className="grid grid-cols-1">
@@ -202,7 +201,7 @@ export default function BookingForm({
             className="input"
             value={eventId}
             onChange={(e) => {
-              onSelect(""); // clear the picked table, it may be booked on the new night
+              onSelect("");
               router.push(`?eventId=${e.target.value}`, { scroll: false });
             }}
           >
