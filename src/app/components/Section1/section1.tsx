@@ -6,10 +6,6 @@ import { ReactNode } from "react";
 import { LiaGlassCheersSolid } from "react-icons/lia";
 import SectionTitle from "../global/SectionTitle";
 
-
-
-
-
 function Hover({
   text,
   alt,
@@ -24,11 +20,14 @@ function Hover({
   icons: string[];
   intro: string;
   reactIcons: ReactNode[];
-  
 }) {
   return (
     <div className="bg-(--pink)">
-      <motion.article initial="initial" whileHover="hovering" className="relative cursor-pointer overflow-hidden hover:cornerShape ">
+      <motion.article
+        initial="initial"
+        whileHover="hovering"
+        className="relative cursor-pointer overflow-hidden hover:cornerShape "
+      >
         <Image src={src} width={459} height={573} alt={alt} />
 
         <motion.section
@@ -64,7 +63,14 @@ function Hover({
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
             {icons.map((icon) => (
-              <Image key={icon} src={icon} width={70} height={70} alt="icon" className=" mx-auto mt-5 border-2 border-border-header p-5 " />
+              <Image
+                key={icon}
+                src={icon}
+                width={70}
+                height={70}
+                alt="icon"
+                className=" mx-auto mt-5 border-2 border-border-header p-5 "
+              />
             ))}
           </motion.div>
 
@@ -104,7 +110,6 @@ function Hover({
     </div>
   );
 }
- /* AI hjalp med at vise hvordan man henviste til Hover funktionen og hvordan man brugte til at vise billeder og tekst */
 export default function Section1() {
   return (
     <section className="bg-[url('/assets/background_images/pattern_bg.jpg')] bg-fixed grid grid-cols-subgrid py-20">
@@ -116,7 +121,7 @@ export default function Section1() {
             alt="dinnertable"
             intro="Night club"
             text="There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by 
-injected humour, or randomised words which dont look even slightly believable. "
+                  injected humour, or randomised words which dont look even slightly believable."
             icons={["/assets/icons/favicon.png"]}
             reactIcons={[]}
           />
