@@ -48,16 +48,12 @@ const EventCard = (event: Event) => {
           <span className="text-(--pink) ">
             {month + " " + date + " · " + time + ":" + minutes}
           </span>
-          | <span className="uppercase">{event.location}</span>
+          {" " + "|" + " "}
+          <span className="uppercase">{event.location}</span>
         </p>
         <p className="mb-4">{event.description}</p>
-        {/* <Link
-          href={"/events/" + event.slug}
-          className="uppercase place-self-center md:place-self-end my-8 md:mt-auto border-t-2 border-b-2 border-(--white) border-solid p-5"
-        >
-          read more
-        </Link> */}
-        <div className="place-self-center md:place-self-end">
+
+        <div className="place-self-center mt-auto mb-20 p-5 md:place-self-end">
           <Button text="read more" link={"/events/" + event.slug} />
         </div>
       </div>

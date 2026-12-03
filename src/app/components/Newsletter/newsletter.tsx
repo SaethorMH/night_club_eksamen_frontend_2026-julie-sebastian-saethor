@@ -20,7 +20,9 @@ export default function NewsLetter() {
     });
 
     if (!result.success) {
-      const emailErrors = result.error.issues.filter((issue) => issue.path[0] === "email").map((issue) => issue.message);
+      const emailErrors = result.error.issues
+        .filter((issue) => issue.path[0] === "email")
+        .map((issue) => issue.message);
 
       setEmailErrors(emailErrors);
       // console.log("Error:", result.error.issues[0]?.message);
@@ -40,7 +42,11 @@ export default function NewsLetter() {
     // console.log("Email", Object.fromEntries(newsletterForms.entries()));
 
     const ok = await postNewsletters(result.data.email);
-    setMessage(ok ? "You're subscribed!" : "Could not subscribe (maybe already signed up).");
+    setMessage(
+      ok
+        ? "You're subscribed!"
+        : "Could not subscribe (maybe already signed up).",
+    );
     if (ok) form.reset();
   }
 
@@ -53,22 +59,35 @@ export default function NewsLetter() {
         <div className="">
           <h2 className="text-2xl"> Want the latest night club news</h2>
           <h3 className="text-sm mt-3 max-w-xs md:max-w-none mx-auto">
-            Subscribe to our newsletter and never miss an <span className="text-(--pink)">Event </span>
+            Subscribe to our newsletter and never miss an{" "}
+            <span className="text-(--pink)">Event </span>
           </h3>
         </div>
       </div>
 
-      <form onSubmit={handleSumit} noValidate className="@container mx-auto w-full flex flex-col p-10">
-        <article className=" grid grid-cols-1 @3xl:flex flex-row gap-7 justify-center">
-          <input type="email" name="email" placeholder="Enter Your Email" aria-label="Your Email" className=" grid grid-cols-subgrid w-full border-b-2 border-0 indent-3 placeholder:text-(--white) @3xl:w-120 " />
+      <form
+        onSubmit={handleSumit}
+        noValidate
+        className=" mx-auto w-fit  flex-col p-10"
+      >
+        <article className=" flex md:flex-row flex-col md:gap-7 gap-2 justify-center">
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter Your Email"
+            aria-label="Your Email"
+            className="  w-80 border-b-2 border-0 indent-3 placeholder:text-(--white)  md:w-120 "
+          />
 
-          <div className="mx-auto mt-3 @3xl:mx-0">
+          <div className="mx-auto mt-3 :mx-0">
             <Button text="Subscribe" />
           </div>
         </article>
         <div className="@3xl:pt-1 ">
-          {emailErrors && <p className="text-red-400 text-sm"> {emailErrors}</p>}
-          {message && <p className="text-sm">{message}</p>}
+          {emailErrors && (
+            <p className="text-red-400 text-sm"> {emailErrors}</p>
+          )}
+          {message && <p className="text-xl text-(--pink)">{message}</p>}
         </div>
       </form>
     </section>

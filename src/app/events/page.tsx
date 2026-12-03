@@ -47,20 +47,7 @@ const EventsPage = async ({ searchParams }: Props) => {
   return (
     <section className="  grid  grid-cols-subgrid col-[full]">
       <TitleCard title="Events" />
-      {/* <EventCard
-          id={1}
-          title="placeholder title"
-          slug="place-holder-slug"
-          excerpt="placeholder excerpt"
-          place="placeholder place"
-          asset={{
-            url: "placegholder url",
-            width: 200,
-            height: 200,
-            alt: "placeholder alt",
-          }}
-          date="placeholder date"
-        /> */}
+
       <div className="col-[full] grid grid-cols-1  md:grid-cols-subgrid">
         {events.map((e: Event) => (
           <EventCard
