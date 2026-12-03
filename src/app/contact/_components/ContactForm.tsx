@@ -6,7 +6,6 @@ import { useState } from "react";
 import Button from "@/app/components/buttons/Button";
 import { postContact } from "@/app/actions/actions";
 
-
 export interface contact {
   name: string;
   content: string;
@@ -43,7 +42,6 @@ export default function ContactForm() {
 
       return;
     }
-  
     setNameErrors([]);
     setEmailErrors([]);
 

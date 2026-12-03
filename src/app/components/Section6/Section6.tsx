@@ -3,6 +3,7 @@ import SectionTitle from "../global/SectionTitle";
 import TestimonialCard from "./TestimonialCard";
 import { Asset } from "@/app/events/page";
 import CarouselDots from "./CarouselDots";
+
 export interface Testimonial {
   id: number;
   name: string;

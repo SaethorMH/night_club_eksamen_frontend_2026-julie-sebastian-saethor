@@ -59,7 +59,6 @@ export default async function Section2() {
       <article className="grid grid-cols-subgrid col-[full]">
         <div className="@container col-[content]">
           <EmblaCarousel options={{ align: "start", slidesToScroll: "auto" }}>
-            
             {events
               .filter((e: Event) => e.isFeatured)
               .map((e: Event) => (
@@ -137,11 +136,9 @@ export default async function Section2() {
                     <p>{Dates(e)}</p>
                     <p>{e.location}</p>
                   </section>
-                
                 </div>
               ))}
           </EmblaCarousel>
-         
         </div>
       </article>
     </section>

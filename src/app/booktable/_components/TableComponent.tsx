@@ -6,7 +6,7 @@ type Props = {
   selected: boolean;
   onSelect: (id: string) => void;
 };
-
+// AI assisteret - generel opsætning
 const TableComponent = ({ table, selected, onSelect }: Props) => {
   return (
     <label

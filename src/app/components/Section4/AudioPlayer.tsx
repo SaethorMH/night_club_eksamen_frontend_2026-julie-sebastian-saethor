@@ -26,7 +26,7 @@ const formatTime = (t: number) => {
   const s = Math.floor(t % 60);
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 };
-
+//Store dele lavet med hjælp fra AI
 export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
@@ -40,11 +40,9 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
 
   const track = tracks[index];
 
- 
   useEffect(() => {
     setTime(0);
     if (isPlaying) audioRef.current?.play().catch(() => setIsPlaying(false));
-    
   }, [index]);
 
   useEffect(() => {

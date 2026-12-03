@@ -24,7 +24,6 @@ export default function NewsLetter() {
         .map((issue) => issue.message);
 
       setEmailErrors(emailErrors);
-     
       return;
     }
 
@@ -37,7 +36,6 @@ export default function NewsLetter() {
     }
 
     setEmailErrors([]);
-   
 
     const ok = await postNewsletters(result.data.email);
     setMessage(
