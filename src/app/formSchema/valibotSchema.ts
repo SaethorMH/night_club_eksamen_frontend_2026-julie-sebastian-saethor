@@ -10,3 +10,6 @@ export const InfoForms = v.object({
   phone: v.pipe(v.string(), v.trim(), v.minLength(8, "Use a phone number, at least 8 digits"), v.regex(/^[0-9]+$/, "Use only numbers")),
   eventId: v.number(),
 });
+
+
+// AI er blevet brugt til at rette et par fejl i at overførlsen i syntaksten fra Zod til Valibot, og stavefejl i beskederne.   

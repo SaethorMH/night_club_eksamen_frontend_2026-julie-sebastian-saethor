@@ -87,7 +87,8 @@ export default function BookingForm({
     setDateErrors([]);
     setPhoneErrors([]);
     setEventIdErrors([]);
-
+    
+//Brug af AI for at ændre zod til valibot syntakst 
     const newBooking: Reservation = {
       name: result.output.name,
       email: result.output.email,
