@@ -1,4 +1,3 @@
-import Link from "next/link";
 import SecondaryButton from "./components/buttons/SecondaryButton";
 
 type Props = {

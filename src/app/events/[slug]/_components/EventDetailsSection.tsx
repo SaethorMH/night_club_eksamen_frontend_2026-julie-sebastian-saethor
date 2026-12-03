@@ -1,8 +1,6 @@
 import { Event } from "../../page";
-import { Asset } from "../../page";
 import Image from "next/image";
 import { MONTHS } from "./EventComment";
-import Link from "next/link";
 import Button from "@/app/components/buttons/Button";
 type Props = {
   event: Event;

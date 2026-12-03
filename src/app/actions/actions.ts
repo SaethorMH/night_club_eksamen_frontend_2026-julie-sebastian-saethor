@@ -1,13 +1,10 @@
 "use server";
-import { z } from "zod";
 import * as v from "valibot";
 import { API_URL } from "@/config";
 import { InfoForms } from "../formSchema/valibotSchema";
 import { revalidatePath } from "next/cache";
 import { Reservation } from "../booktable/_components/tables";
-import { ContactForms } from "../formSchema/zodSchema";
-import { NewsletterForms } from "../formSchema/zodSchema";
-import { CommentForms } from "../formSchema/zodSchema";
+
 export async function Forms(formData: FormData) {
   const name = formData.get("name");
   const email = formData.get("email");

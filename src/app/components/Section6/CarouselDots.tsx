@@ -1,4 +1,4 @@
-// CarouselDots.tsx FULDT LAVET AF AI
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -39,9 +39,9 @@ const CarouselDots = ({ ids }: Props) => {
   };
 
   return (
-    <nav aria-label="Testimonials" className="mt-4 flex justify-center gap-2">
+    <nav aria-label="Testimonials" className="mt-4 flex justify-center gap-2 ">
       {ids.map((id, i) => (
-        <button key={id} type="button" onClick={() => go(id)} aria-label={`Show testimonial ${i + 1}`} aria-current={activeId === id} className={` size-6 ${activeId === id ? "bg-(--pink)" : "bg-(--white)"}`} />
+        <button key={id} type="button" onClick={() => go(id)} aria-label={`Show testimonial ${i + 1}`} aria-current={activeId === id} className={` size-6 cursor-pointer ${activeId === id ? "bg-(--pink)" : "bg-(--white)"}`} />
       ))}
     </nav>
   );
