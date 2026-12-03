@@ -1,3 +1,5 @@
+// Kopieret fra Embla Carousel siden
+
 import React, {
   ComponentPropsWithRef,
   useCallback,

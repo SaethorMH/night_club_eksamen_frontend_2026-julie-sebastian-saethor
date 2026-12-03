@@ -9,6 +9,7 @@ const Line = ({ side }: { side: "top" | "bottom" }) => {
   const isTop = side === "top";
   const pos = isTop ? "top-0" : "bottom-0";
 
+  // AI assisteret, initiale opsætning af linje med forklaring
   return (
     <>
       <motion.span

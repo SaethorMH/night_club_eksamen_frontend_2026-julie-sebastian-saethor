@@ -29,7 +29,8 @@ export async function Forms(formData: FormData) {
     return {
       success: false,
       message: "Check information is entered correctly",
-     fieldErrors: v.flatten<typeof InfoForms>(validatedFields.issues).nested ?? {},
+      fieldErrors:
+        v.flatten<typeof InfoForms>(validatedFields.issues).nested ?? {},
     };
   }
 
@@ -43,9 +44,6 @@ export async function Forms(formData: FormData) {
 }
 
 export default Forms;
-
-
-
 
 export async function getAllEvents() {
   const response = await fetch(API_URL + "events");
@@ -97,7 +95,12 @@ export async function postNewsletters(email: string) {
   });
   return response.ok;
 }
-export async function postComment(comment: { name: string; eventId: number; content: string; date: string }) {
+export async function postComment(comment: {
+  name: string;
+  eventId: number;
+  content: string;
+  date: string;
+}) {
   const response = await fetch(API_URL + "comments", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -113,7 +116,12 @@ export async function postComment(comment: { name: string; eventId: number; cont
   }
   return response.ok;
 }
-export async function postContact(contact: { name: string; content: string; email: string; date: string }) {
+export async function postContact(contact: {
+  name: string;
+  content: string;
+  email: string;
+  date: string;
+}) {
   const response = await fetch(API_URL + "contact_messages", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

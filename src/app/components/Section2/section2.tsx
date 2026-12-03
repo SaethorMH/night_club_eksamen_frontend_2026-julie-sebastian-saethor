@@ -60,7 +60,6 @@ export default async function Section2() {
       <article className="grid grid-cols-subgrid col-[full]">
         <div className="@container col-[content]">
           <EmblaCarousel options={{ align: "start", slidesToScroll: "auto" }}>
-            {/* <section className="grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] m-5 @3xl:flex justify-between gap-5 mt-5 "> */}
             {events
               .filter((e: Event) => e.isFeatured)
               .map((e: Event) => (
@@ -138,11 +137,9 @@ export default async function Section2() {
                     <p>{Dates(e)}</p>
                     <p>{e.location}</p>
                   </section>
-                  {/* <div className="flex justify-center gap-5 @3xl:hidden"></div> */}
                 </div>
               ))}
           </EmblaCarousel>
-          {/* </section> */}
         </div>
       </article>
     </section>

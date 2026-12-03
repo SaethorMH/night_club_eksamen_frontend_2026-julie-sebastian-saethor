@@ -15,6 +15,7 @@ export interface Reservation {
   date: string;
 }
 
+// AI genreret, prompt'et med billede af bordopsætning
 export const tables: Table[] = [
   {
     tableId: "1",
