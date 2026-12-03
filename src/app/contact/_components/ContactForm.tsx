@@ -1,11 +1,11 @@
 "use client";
 import type { SubmitEvent } from "react";
 import { ContactForms } from "@/app/formSchema/zodSchema";
-import { email } from "zod";
+
 import { useState } from "react";
 import Button from "@/app/components/buttons/Button";
 import { postContact } from "@/app/actions/actions";
-import { fieldset } from "motion/react-client";
+
 
 export interface contact {
   name: string;
@@ -38,20 +38,7 @@ export default function ContactForm() {
 
       return;
     }
-    // {
-    //   nameErrors.map((error, index) => (
-    //     <p key={index} className="text-red-400 text-sm">
-    //       {error}
-    //     </p>
-    //   ));
-    // }
-    // {
-    //   emailErrors.map((error, index) => (
-    //     <p key={index} className="text-red-400 text-sm">
-    //       {error}
-    //     </p>
-    //   ));
-    // }
+  
     setNameErrors([]);
     setEmailErrors([]);
 
@@ -86,9 +73,7 @@ export default function ContactForm() {
         <textarea name="content" placeholder="Your Comments" className=" h-30 md:col-span-2 input" />
 
         <div className="mt-4 flex justify-end">
-          {/* <button type="submit" className=" border-y  hover:cursor-pointer uppercase px-8 py-3 text-sm text-gray-400">
-            Send
-          </button> */}
+         
           <Button text="Send" />
         </div>
       </form>

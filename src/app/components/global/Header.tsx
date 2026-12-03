@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { FaX } from "react-icons/fa6";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { boolean } from "zod";
+ /* AI hjalp med hvordan man kan bruge Image komponenten i motion*/
 const MotionImage = motion.create(Image);
 
 const links = [

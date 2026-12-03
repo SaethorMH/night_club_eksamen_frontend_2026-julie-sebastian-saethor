@@ -1,7 +1,7 @@
 import SectionTitle from "../global/SectionTitle";
 import AudioPlayer from "./AudioPlayer";
 import { Track } from "./AudioPlayer";
-
+  /*Lavet af AI */
 const tracks: Track[] = [
   {
     id: 1,

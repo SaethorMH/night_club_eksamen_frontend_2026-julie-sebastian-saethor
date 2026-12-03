@@ -1,7 +1,6 @@
 "use client";
 import type { SubmitEvent } from "react";
 import { NewsletterForms } from "@/app/formSchema/zodSchema";
-import { email } from "zod";
 import { useState } from "react";
 import Button from "@/app/components/buttons/Button";
 import { postNewsletters } from "@/app/actions/actions";
@@ -25,7 +24,7 @@ export default function NewsLetter() {
         .map((issue) => issue.message);
 
       setEmailErrors(emailErrors);
-      // console.log("Error:", result.error.issues[0]?.message);
+     
       return;
     }
 
@@ -38,8 +37,7 @@ export default function NewsLetter() {
     }
 
     setEmailErrors([]);
-    // console.log("Zod resultat:", result.data.email);
-    // console.log("Email", Object.fromEntries(newsletterForms.entries()));
+   
 
     const ok = await postNewsletters(result.data.email);
     setMessage(

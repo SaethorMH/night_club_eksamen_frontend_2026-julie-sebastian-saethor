@@ -6,9 +6,9 @@ import { MdOutlineArrowLeft } from "react-icons/md";
 import { MdOutlineArrowRight } from "react-icons/md";
 import { useState } from "react";
 import "./modalbox.css";
-
 import Button from "../buttons/Button";
 
+/* AI foreslog hvordan man brugte corner-shape */
 const CornerShapeLeftTop = {
   backgroundColor: "var(--pink)",
   borderTopLeftRadius: "5rem",
@@ -25,7 +25,7 @@ type Props = {
   g: Gallery;
   image: Gallery[];
 };
-/* AI hjalp med dette forslag til at få dialog til at virke med Typescript */
+/* AI hjalp med at få dialog til at virke med Typescript */
 declare module "react" {
   interface ButtonHTMLAttributes<T> {
     command?: string;
@@ -37,7 +37,7 @@ declare module "react" {
   }
 }
 
-/* AI er brugt halvt her. AI hjalp med opsætningen og forslag af findIndex, men betingelserne i next og prevslide kommer fra research */
+/* AI hjalp med at opsætte firstindex   */
 export default function Modalbox({ g, image }: Props) {
   const firstIndex = image.findIndex((img) => img.id === g.id);
   const [slide, setSlide] = useState(firstIndex);
@@ -96,7 +96,7 @@ export default function Modalbox({ g, image }: Props) {
               first true generator on the internet.
             </p>
           </section>
-          {/* <div className="uppercase place-self-end border-t-2 border-b-2 text-xs mt-4 mx-10  border-(--white) border-solid px-5 py-2">Read more</div> */}
+         
           <div className="place-self-end px-3">
             <Button text="Read more" />
           </div>

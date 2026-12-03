@@ -1,5 +1,5 @@
 "use client";
-
+  /*Lavet af AI*/
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
@@ -40,11 +40,11 @@ export default function AudioPlayer({ tracks }: { tracks: Track[] }) {
 
   const track = tracks[index];
 
-  // Only runs when the track changes (not on play/pause)
+ 
   useEffect(() => {
     setTime(0);
     if (isPlaying) audioRef.current?.play().catch(() => setIsPlaying(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [index]);
 
   useEffect(() => {

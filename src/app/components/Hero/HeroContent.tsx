@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
 import BookTableButton from "../buttons/BookTableButton";
@@ -10,7 +9,7 @@ const MotionImage = motion.create(Image);
 const HeroContent = () => {
   return (
     <article className=" grid grid-cols-subgrid col-[full] row-1 self-center z-10">
-      {/* <section className="absolute z-10 top-[45%] @3xl:top-[35%] @3xl:inset-0 @3xl:mx-auto @3xl:w-fit"> */}
+      
       <section className="@container col-[full] w-full row-1 content-center">
         <MotionImage
           src="/assets/icons/Logo.svg"

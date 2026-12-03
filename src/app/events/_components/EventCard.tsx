@@ -1,5 +1,4 @@
 import { Event } from "../page";
-import Link from "next/link";
 import Image from "next/image";
 import Button from "@/app/components/buttons/Button";
 const MONTHS = [
