@@ -41,14 +41,7 @@ const CarouselDots = ({ ids }: Props) => {
   return (
     <nav aria-label="Testimonials" className="mt-4 flex justify-center gap-2">
       {ids.map((id, i) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => go(id)}
-          aria-label={`Show testimonial ${i + 1}`}
-          aria-current={activeId === id}
-          className={`border-2 size-6 ${activeId === id ? "bg-(--pink)" : ""}`}
-        />
+        <button key={id} type="button" onClick={() => go(id)} aria-label={`Show testimonial ${i + 1}`} aria-current={activeId === id} className={` size-6 ${activeId === id ? "bg-(--pink)" : "bg-(--white)"}`} />
       ))}
     </nav>
   );

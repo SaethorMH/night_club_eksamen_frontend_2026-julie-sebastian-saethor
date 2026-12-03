@@ -2,43 +2,8 @@
 import { useState, type SubmitEvent } from "react";
 import Button from "@/app/components/buttons/Button";
 import { postComment } from "@/app/actions/actions";
-// import { InfoForms } from "@/app/formSchema/valibotSchema"; 
 import { CommentForms } from "@/app/formSchema/zodSchema";
 
-// const formData = new FormData(Comment.currentTarget);
-// const result = InfoForms.safeParse({
-//   name: formData.get("name"),
-//   email: formData.get("email"),
-// });
-// if (!result.success) {
-//   const nameErrors = result.error.issues.filter((issue) => issue.path[0] === "name").map((issue) => issue.message);
-//   const emailErrors = result.error.issues.filter((issue) => issue.path[0] === "email").map((issue) => issue.message);
-
-//   setNameErrors(nameErrors);
-//   setEmailErrors(emailErrors);
-
-//   console.log("Error:", result.error.issues[0]?.message);
-
-//   return;
-// }
-
-// {
-//   nameErrors.map((error, index) => (
-//     <p key={index} className="text-red-400 text-sm">
-//       {error}
-//     </p>
-//   ));
-// }
-// {
-//   emailErrors.map((error, index) => (
-//     <p key={index} className="text-red-400 text-sm">
-//       {error}
-//     </p>
-//   ));
-// }
-
-// setNameErrors([]);
-// setEmailErrors([]);
 
 export interface comment {
   name: string;
@@ -60,6 +25,7 @@ export default function CommentsForm({ id }: Props) {
     const form = event.currentTarget;
 
     const formData = new FormData(event.currentTarget);
+    
     const result = CommentForms.safeParse({
       name: formData.get("name"),
       email: formData.get("email"),
@@ -113,12 +79,7 @@ export default function CommentsForm({ id }: Props) {
 
         <div className="mt-4 flex justify-end">
           {Message && <p className="text-xl flex-1 text-center text-(--pink) ">{Message}</p>}
-          {/* <button
-            type="submit"
-            className=" border-y uppercase px-8 py-3 text-sm text-(--white)"
-          >
-            Submit
-          </button> */}
+         
           <Button text="Submit" />
         </div>
       </form>

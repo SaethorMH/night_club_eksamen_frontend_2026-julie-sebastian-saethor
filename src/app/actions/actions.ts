@@ -1,6 +1,7 @@
 "use server";
 import { z } from "zod";
 import * as v from "valibot";
+import { API_URL } from "@/config";
 import { InfoForms } from "../formSchema/valibotSchema";
 import { revalidatePath } from "next/cache";
 import { Reservation } from "../booktable/_components/tables";
@@ -43,13 +44,8 @@ export async function Forms(formData: FormData) {
 
 export default Forms;
 
-// export async function getAllEvents() {
-//   const response = await fetch(API_URL + "events");
-//   const data = await response.json();
-//   return data;
-// }
 
-import { API_URL } from "@/config";
+
 
 export async function getAllEvents() {
   const response = await fetch(API_URL + "events");
