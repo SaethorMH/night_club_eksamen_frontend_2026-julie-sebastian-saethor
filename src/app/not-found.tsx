@@ -16,7 +16,7 @@ export default function NotFound({ href }: Props) {
         Click below to get back on the dance floor.
       </p>
 
-      <SecondaryButton  href="/" text="Back to the dance floor" />
+      <SecondaryButton  href="/" text="Go back to floor" />
     </section>
   );
 }

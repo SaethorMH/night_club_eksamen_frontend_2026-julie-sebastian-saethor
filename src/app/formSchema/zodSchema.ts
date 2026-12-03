@@ -24,6 +24,5 @@ export const CommentForms = z.object({
   comment: z.string()
   .trim()
   .min(1, "Comments cannot be empty. ")
-
 });
 
