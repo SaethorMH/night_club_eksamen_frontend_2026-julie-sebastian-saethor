@@ -17,10 +17,11 @@ export interface contact {
 export default function ContactForm() {
   const [nameErrors, setNameErrors] = useState<string[]>([]);
   const [emailErrors, setEmailErrors] = useState<string[]>([]);
+  const [message, setMessage] = useState("");
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-
+    const form = event.currentTarget;
     const formData = new FormData(event.currentTarget);
     const result = ContactForms.safeParse({
       name: formData.get("name"),
@@ -28,8 +29,12 @@ export default function ContactForm() {
     });
 
     if (!result.success) {
-      const nameErrors = result.error.issues.filter((issue) => issue.path[0] === "name").map((issue) => issue.message);
-      const emailErrors = result.error.issues.filter((issue) => issue.path[0] === "email").map((issue) => issue.message);
+      const nameErrors = result.error.issues
+        .filter((issue) => issue.path[0] === "name")
+        .map((issue) => issue.message);
+      const emailErrors = result.error.issues
+        .filter((issue) => issue.path[0] === "email")
+        .map((issue) => issue.message);
 
       setNameErrors(nameErrors);
       setEmailErrors(emailErrors);
@@ -53,25 +58,67 @@ export default function ContactForm() {
       date: Date(),
     };
 
-    postContact(newContact);
+    try {
+      const ok = await postContact(newContact);
+      console.log("postContact returned:", ok);
+      setMessage(
+        ok ? "Thank you for the message!" : "The message could not be sent",
+      );
+      if (ok) {
+        form.reset();
+      }
+    } catch (err) {
+      console.error("postBooking threw:", err);
+      setMessage("Something went wrong.");
+    }
   }
 
   return (
-    <section className=" bg-black bg-cover bg-center mx-auto w-full max-w-5xl px-6 py-10">
-      <form onSubmit={handleSubmit} noValidate className="mx-auto w-full max-w-md flex flex-col ">
+    <section className=" col-[content] mx-auto w-full max-w-5xl px-6 py-10">
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="mx-auto w-full max-w-md flex flex-col "
+      >
         <div className="grid grid-cols-1">
-          <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" className="input" />
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            aria-label="Your Name"
+            className="input"
+          />
 
-          <div className="min-h-10 pt-1">{nameErrors && <p className="text-red-400 text-sm"> {nameErrors}</p>}</div>
+          <div className="min-h-10 pt-1">
+            {nameErrors && (
+              <p className="text-red-400 text-sm"> {nameErrors}</p>
+            )}
+          </div>
         </div>
 
         <div className="grid grid-cols-1">
-          <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" className="input" />
-          <div className="min-h-10 pt-1">{emailErrors && <p className="text-red-400 text-sm"> {emailErrors}</p>}</div>
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            aria-label="Your Email"
+            className="input"
+          />
+          <div className="min-h-10 pt-1">
+            {emailErrors && (
+              <p className="text-red-400 text-sm"> {emailErrors}</p>
+            )}
+          </div>
         </div>
 
-        <textarea name="content" placeholder="Your Comments" className=" h-30 md:col-span-2 input" />
-
+        <textarea
+          name="content"
+          placeholder="Your Comments"
+          className=" h-30 md:col-span-2 input"
+        />
+        {message && (
+          <p className="text-xl w-full col-span-2 text-(--pink) ">{message}</p>
+        )}
         <div className="mt-4 flex justify-end">
          
           <Button text="Send" />

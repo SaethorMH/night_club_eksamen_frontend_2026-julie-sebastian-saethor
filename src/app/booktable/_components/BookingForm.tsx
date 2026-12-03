@@ -16,7 +16,13 @@ type Props = {
   bookedTableIds: string[];
   eventId: string;
 };
-export default function BookingForm({ selectedTableId, allEvents, onSelect, bookedTableIds, eventId }: Props) {
+export default function BookingForm({
+  selectedTableId,
+  allEvents,
+  onSelect,
+  bookedTableIds,
+  eventId,
+}: Props) {
   const router = useRouter();
   const [nameErrors, setNameErrors] = useState<string[]>([]);
   const [emailErrors, setEmailErrors] = useState<string[]>([]);
@@ -51,13 +57,16 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
       guests: formData.get("guests"),
       date: selectedEvent.date,
       phone: formData.get("phone"),
-      eventId: selectedEvent.id, 
+      eventId: selectedEvent.id,
     });
 
     if (!result.success) {
       console.log("Validation issues:", result.issues);
 
-      const errorsFor = (field: string) => result.issues.filter((i) => i.path?.[0]?.key === field).map((i) => i.message);
+      const errorsFor = (field: string) =>
+        result.issues
+          .filter((i) => i.path?.[0]?.key === field)
+          .map((i) => i.message);
 
       setNameErrors(errorsFor("name"));
       setEmailErrors(errorsFor("email"));
@@ -108,7 +117,7 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
   }
 
   return (
-    <section className=" col-[content] bg-black bg-cover bg-center mx-auto w-full max-w-5xl px-6 py-10">
+    <section className=" col-[content]  mx-auto w-full max-w-5xl px-6 py-10">
       <h2 className="font-bold py-5">Book a table</h2>
 
       <form
@@ -119,13 +128,27 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
         className="grid  gap-4 grid-cols-2 "
       >
         <div className="grid grid-cols-1">
-          <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" className="input" />
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            aria-label="Your Name"
+            className="input"
+          />
           {nameErrors && <p className="text-red-400 text-sm"> {nameErrors}</p>}
         </div>
 
         <div className="grid grid-cols-1">
-          <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" className="input" />
-          {emailErrors && <p className="text-red-400 text-sm"> {emailErrors}</p>}
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            aria-label="Your Email"
+            className="input"
+          />
+          {emailErrors && (
+            <p className="text-red-400 text-sm"> {emailErrors}</p>
+          )}
         </div>
         <div className="grid grid-cols-1">
           <select
@@ -154,12 +177,21 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
             })}
           </select>
 
-          {tableErrors && <p className="text-red-400 text-sm"> {tableErrors}</p>}
+          {tableErrors && (
+            <p className="text-red-400 text-sm"> {tableErrors}</p>
+          )}
         </div>
 
         <div className="grid grid-cols-1">
-          <input type="number" name="guests" placeholder="Number Of Guests" className="input" />
-          {guestsErrors && <p className="text-red-400 text-sm"> {guestsErrors}</p>}
+          <input
+            type="number"
+            name="guests"
+            placeholder="Number Of Guests"
+            className="input"
+          />
+          {guestsErrors && (
+            <p className="text-red-400 text-sm"> {guestsErrors}</p>
+          )}
         </div>
 
         <div className="grid grid-cols-1">
@@ -186,9 +218,17 @@ export default function BookingForm({ selectedTableId, allEvents, onSelect, book
           </select>
         </div>
         <div className="grid grid-cols-1">
-          <input type="tel" name="phone" placeholder="Your Contact Number" aria-label="Your Contact Number" className="input" />
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Your Contact Number"
+            aria-label="Your Contact Number"
+            className="input"
+          />
 
-          {phoneErrors && <p className="text-red-400 text-sm"> {phoneErrors}</p>}
+          {phoneErrors && (
+            <p className="text-red-400 text-sm"> {phoneErrors}</p>
+          )}
         </div>
         <textarea
           name="comment"
