@@ -125,7 +125,7 @@ export default function BookingForm({
         onSubmit={handleSubmit}
         noValidate
         id="form"
-        // className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-4"
+      
         className="grid  gap-4 grid-cols-2 "
       >
         <div className="grid grid-cols-1">
@@ -202,7 +202,7 @@ export default function BookingForm({
             className="input"
             value={eventId}
             onChange={(e) => {
-              onSelect(""); // clear the picked table, it may be booked on the new night
+              onSelect("");
               router.push(`?eventId=${e.target.value}`, { scroll: false });
             }}
           >
