@@ -24,7 +24,7 @@ const TestimonialCard = ({ t }: Props) => {
         className="w-35 @3xl:w-45 h-auto"
       />
       <h2>{t.name}</h2>
-      <p>{t.content}</p>
+      <p className="max-w-2xl block">{t.content}</p>
       <div className="flex gap-2">
         <Link href={t.facebook} target="_blank">
           <BsFacebook className="border-2 px-2 size-9" />
