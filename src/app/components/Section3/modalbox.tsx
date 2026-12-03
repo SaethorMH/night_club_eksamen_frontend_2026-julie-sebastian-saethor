@@ -8,7 +8,6 @@ import { useState } from "react";
 import "./modalbox.css";
 import Button from "../buttons/Button";
 
-/* AI foreslog hvordan man brugte corner-shape */
 const CornerShapeLeftTop = {
   backgroundColor: "var(--pink)",
   borderTopLeftRadius: "5rem",
@@ -25,7 +24,7 @@ type Props = {
   g: Gallery;
   image: Gallery[];
 };
-/* AI hjalp med at få dialog til at virke med Typescript */
+
 declare module "react" {
   interface ButtonHTMLAttributes<T> {
     command?: string;
@@ -37,7 +36,7 @@ declare module "react" {
   }
 }
 
-/* AI hjalp med at opsætte firstindex   */
+/* AI assisterede med at foreslå at bruge findindex og viste hvordan man brugte betingelsen til den */
 export default function Modalbox({ g, image }: Props) {
   const firstIndex = image.findIndex((img) => img.id === g.id);
   const [slide, setSlide] = useState(firstIndex);

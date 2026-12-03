@@ -6,21 +6,10 @@ import { ReactNode } from "react";
 import { LiaGlassCheersSolid } from "react-icons/lia";
 import SectionTitle from "../global/SectionTitle";
 
-    /* AI foreslog hvordan man brugte corner-shape */
-const CornerShapeLeftTop = {
-  backgroundColor: "var(--pink)",
-  borderTopLeftRadius: "5rem",
-  cornerTopLeftShape: "bevel",
-};
-
-const CornerShapeRightBottom = {
-  backgroundColor: "var(--pink)",
-  borderBottomRightRadius: "5rem",
-  cornerBottomRightShape: "bevel",
-};
 
 
-/* AI hjalp med at foreslå strukturen i koden og hvordan man brugte variants */
+
+
 function Hover({
   text,
   alt,
@@ -39,11 +28,7 @@ function Hover({
 }) {
   return (
     <div className="bg-(--pink)">
-      <motion.article
-        initial="initial"
-        whileHover="hovering"
-        className="relative cursor-pointer overflow-hidden hover:cornerShape "
-      >
+      <motion.article initial="initial" whileHover="hovering" className="relative cursor-pointer overflow-hidden hover:cornerShape ">
         <Image src={src} width={459} height={573} alt={alt} />
 
         <motion.section
@@ -79,14 +64,7 @@ function Hover({
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
             {icons.map((icon) => (
-              <Image
-                key={icon}
-                src={icon}
-                width={70}
-                height={70}
-                alt="icon"
-                className=" mx-auto mt-5 border-2 border-border-header p-5 "
-              />
+              <Image key={icon} src={icon} width={70} height={70} alt="icon" className=" mx-auto mt-5 border-2 border-border-header p-5 " />
             ))}
           </motion.div>
 
@@ -126,7 +104,7 @@ function Hover({
     </div>
   );
 }
- /* AI hjalp med at vise hvordan jeg kunne henvise til funktionen og få det indelt de forskellige tekster og billeder */
+ /* AI hjalp med at vise hvordan man henviste til Hover funktionen og hvordan man brugte til at vise billeder og tekst */
 export default function Section1() {
   return (
     <section className="bg-[url('/assets/background_images/pattern_bg.jpg')] bg-fixed grid grid-cols-subgrid py-20">

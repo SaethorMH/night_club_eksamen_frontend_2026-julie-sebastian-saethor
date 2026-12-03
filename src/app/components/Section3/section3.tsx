@@ -31,7 +31,7 @@ const spans = [
 export default async function Section3() {
   const gallery = await getGallery();
 
-  /* AI foreslog hvordan man brugte corner-shape */
+ 
   const CornerShapeLeftTop = {
     backgroundColor: "var(--pink)",
     borderTopLeftRadius: "5rem",
